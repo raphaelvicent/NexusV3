@@ -1,0 +1,203 @@
+{
+  "main": {
+    "id": "60f690cdad4d944a",
+    "type": "split",
+    "children": [
+      {
+        "id": "c47e75e60b3e4265",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bfaa67017d0e0c5c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "NEXUS_V3_PRINCIPIOS_FUNDAMENTAIS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "NEXUS_V3_PRINCIPIOS_FUNDAMENTAIS"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c8d6b0b251446af0",
+    "type": "split",
+    "children": [
+      {
+        "id": "6995ebcb2317a969",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c665667ff37993fb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de ficheiros"
+            }
+          },
+          {
+            "id": "0b3251b98112ad52",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "189ad8a57e94cb88",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 303.5
+  },
+  "right": {
+    "id": "f580d12afffef258",
+    "type": "split",
+    "children": [
+      {
+        "id": "5038f654c46c0834",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ed9cddba658d2cf9",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "TEORIA_SMRNC.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks para TEORIA_SMRNC"
+            }
+          },
+          {
+            "id": "1408dcc15d6b4975",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "TEORIA_SMRNC.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links externos de TEORIA_SMRNC"
+            }
+          },
+          {
+            "id": "20a007752f5dc274",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "6a6c27e3ec053c72",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "3c25ae8cf8046962",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "TEORIA_SMRNC.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Índice de TEORIA_SMRNC"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir Quick Switcher": false,
+      "graph:Abrir Visualização de diagrama de grafo": false,
+      "canvas:Criar novo Canvas": false,
+      "daily-notes:Abrir nota de hoje": false,
+      "templates:Inserir templates": false,
+      "command-palette:Abrir paleta de comando": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "c665667ff37993fb",
+  "lastOpenFiles": [
+    "Brain MKR TESTE.zip",
+    "BLUEPRINT_BRAIN-NEXUS.md",
+    "TEORIA_SMRNC.md",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md",
+    "TEORIA_SMRNC.md.tmp.5.1777341568044",
+    "TEORIA_SMRNC.md.tmp.5.1777341213552",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339948171",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339938468",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339929981",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339898962",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339893820",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339877801",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339856858",
+    "NEXUS_V3_VARREDURA_COMPARATIVA.md.tmp.5.1777339837331"
+  ]
+}

@@ -1,0 +1,12 @@
+# BRAIN-NEXUS V3 — exclusoes de seguranca (nascidas com a vault — FABLE A7)
+# Segredos NUNCA em texto plano versionado (alinha com DECISOES_V3 D4).
+Acessos/
+*.secret
+*.key
+.env
+_Arquivo/sensivel/
+
+# Ruido de runtime
+__pycache__/
+*.pyc
+.obsidian/workspace.json

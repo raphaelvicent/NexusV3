@@ -1,0 +1,15 @@
+# .gitignore (raiz) — ruido de runtime em todo o tronco V3.
+# Excludes de seguranca da vault vivem em brain/.gitignore (FABLE A7); aqui so o ruido.
+
+# Caches Python (core/, _Scripts/)
+__pycache__/
+*.pyc
+*.pyo
+
+# Config local do Obsidian (mantem o resto do .obsidian versionado, como brain/.gitignore)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Material de teste/referencia — NAO e substrato V3.
+# Apague esta linha se quiser versiona-lo no historico oficial.
+doc/Brain MKR TESTE.zip

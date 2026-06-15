@@ -1,0 +1,60 @@
+---
+tipo: status
+atualizado_em: 2026-06-15
+atualizado_por: auditor-agent
+tags: [status, panorama]
+---
+
+# 📊 STATUS — BRAIN-NEXUS V3
+
+> Snapshot do estado da rede. **Primeira leitura obrigatória.** Atualizado ao fechar
+> cada dia. Hub único = ponto único de falha: STATUS divergir da realidade é o pior
+> defeito possível (por isso o verificador checa frescor).
+
+## 🗓️ Último dia registrado
+
+- **Data:** 2026-06-15
+- **Daily:** [[Diario/2026-06/2026-06-15]]
+- **Resumo:** Início oficial da **V3 BRAIN-native**, desacoplada da V2
+  ([[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]]). Boot da 1ª instância confirmou o
+  substrato (Regra Zero): 6 agentes, core roda, verde. Tronco de 6 ratificado; Grok/H2
+  deferidos p/ FASE 6; FASE 0 do PLANO-0001 reconciliada.
+
+## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
+
+| Agente | NC/Geração | Criado por | Linhagem | Estado |
+|--------|-----------|-----------|----------|--------|
+| [[Agentes/Fundador]] | NC-5/G1 | — (nexus init) | fundacao | latente |
+| [[Agentes/Auditor]] | NC-4/G2 | Fundador | auditoria | ativo |
+| [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | latente |
+| [[Agentes/Backend]] | NC-3/G4 | Construtor | construcao | latente |
+| [[Agentes/Frontend]] | NC-3/G4 | Construtor | construcao | latente |
+| [[Agentes/DevOps]] | NC-3/G4 | Construtor | construcao | latente |
+
+> Migração V2→V3 em [[Decisoes/ADR-0005-migracao-agentes-v2]]. Tabela mantida à mão hoje;
+> candidata a ser **derivada** dos frontmatter (`python -m core.estado`) p/ não duplicar verdade.
+
+## 📐 Decisões recentes
+
+| ID | Título | Status |
+|----|--------|--------|
+| [[Decisoes/ADR-0001-convencao-de-nomes]] | Convenção de nomes | aceita |
+| [[Decisoes/ADR-0002-unidade-de-organizacao]] | Unidade = contexto (runtime) | aceita |
+| [[Decisoes/ADR-0003-padrao-registro-agentes]] | Padrão de registro de agentes | aceita |
+| [[Decisoes/ADR-0004-arquitetura-core-v3]] | Core V3 BRAIN-nativo (blackboard) | aceita |
+| [[Decisoes/ADR-0005-migracao-agentes-v2]] | Migração dos agentes V2 → BRAIN | aceita |
+| [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]] | V3 BRAIN-native desacoplada da V2 (início oficial) | aceita |
+
+## 🐞 Problemas abertos
+
+| ID | Título | Severidade |
+|----|--------|-----------|
+| [[Problemas/PROB-0001-numero-do-cap]] | Número do cap incoerente entre docs V3 | crítica |
+| [[Problemas/PROB-0002-registries-divergentes]] | Dois registries divergentes na V2 | alta |
+
+## 🚀 Próximo passo
+
+- **V3 oficial**: tronco BRAIN-native de 6 agentes, desacoplada da V2 — [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]].
+- **FASE 1.1** (PLANO-0001): derivar a tabela de agentes acima dos frontmatter em `core/estado.py` (`--status-table`); parar de manter à mão.
+- **FASE 3** (pontos cegos): `check_core()` + prosa do STATUS — hoje o verde **não** audita `core/`.
+- [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.

@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+core.estado — Leitor de C(n) do BRAIN-NEXUS V3.
+
+Coracao do core V3 (ADR-0004): a vault BRAIN e o substrato; este modulo a le e
+devolve o estado estruturado da rede. O registry e a pasta `Agentes/` — fonte unica
+(mata PROB-0002 por construcao: nao ha registry.json paralelo).
+
+Uso (da raiz NexusV3): python -m core.estado   (imprime snapshot da rede)
+"""
+from __future__ import annotations
+
+import os
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Optional
+
+VAULT_PADRAO = Path(__file__).resolve().parent.parent / "brain"
+
+
+def _frontmatter(txt: str) -> dict:
+    m = re.match(r"^---\n(.*?)\n---", txt, re.S)
+    fm = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, _, v = line.partition(":")
+                fm[k.strip()] = v.strip()
+    return fm
+
+
+def _lista(v: str) -> List[str]:
+    v = (v or "").strip()
+    if v.startswith("[") and v.endswith("]"):
+        v = v[1:-1]
+    return [x.strip().strip('"').strip("'") for x in v.split(",") if x.strip()]
+
+
+def _int(v) -> Optional[int]:
+    try:
+        return int(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+@dataclass
+class Agente:
+    """Um bloco de contexto da rede (SMRNC: agente e contexto)."""
+    nome: str
+    nc: Optional[int]
+    geracao: Optional[int]
+    criado_por: Optional[str]
+    linhagem: str
+    estado: str
+    trindade: bool
+    inherited_context: List[str]
+    path: Path
+
+    @property
+    def operacional(self) -> bool:
+        return self.estado == "ativo"
+
+
+@dataclass
+class BrainState:
+    """C(n): o estado contextual da rede num instante, lido da vault."""
+    agentes: Dict[str, Agente] = field(default_factory=dict)
+
+    @classmethod
+    def carregar(cls, vault: Path = VAULT_PADRAO) -> "BrainState":
+        agentes: Dict[str, Agente] = {}
+        adir = Path(vault) / "Agentes"
+        for r, _, fs in os.walk(adir):
+            for f in fs:
+                if not f.endswith(".md"):
+                    continue
+                p = Path(r) / f
+                fm = _frontmatter(p.read_text(encoding="utf-8", errors="replace"))
+                if fm.get("tipo") != "agente":
+                    continue
+                cp = (fm.get("criado_por") or "").strip().strip('"')
+                cp = None if cp in ("", "null", "None") else cp
+                agentes[f[:-3]] = Agente(
+                    nome=f[:-3],
+                    nc=_int(fm.get("nc")),
+                    geracao=_int(fm.get("geracao")),
+                    criado_por=cp,
+                    linhagem=(fm.get("linhagem") or "").strip(),
+                    estado=(fm.get("estado") or "").strip(),
+                    trindade=str(fm.get("trindade", "")).strip().lower() == "true",
+                    inherited_context=_lista(fm.get("inherited_context")),
+                    path=p,
+                )
+        return cls(agentes=agentes)
+
+    # --- consultas derivadas (a "lista de filhos" do pai NUNCA e armazenada) ---
+
+    def filhos(self, nome: str) -> List[Agente]:
+        return [a for a in self.agentes.values() if a.criado_por == nome]
+
+    def raizes(self) -> List[Agente]:
+        return [a for a in self.agentes.values() if a.criado_por is None]
+
+    def fan_out_ativos(self, nome: str) -> int:
+        return sum(1 for a in self.filhos(nome) if a.operacional)
+
+    def por_estado(self) -> Counter:
+        return Counter(a.estado for a in self.agentes.values())
+
+    def ativos(self) -> List[Agente]:
+        return [a for a in self.agentes.values() if a.operacional]
+
+    def arvore_texto(self) -> str:
+        linhas: List[str] = []
+
+        def render(a: Agente, depth: int):
+            flag = " [ativo]" if a.operacional else ""
+            ramo = ("    " * (depth - 1) + "└─ ") if depth else ""
+            linhas.append("%s%s  (NC-%s/G%s, %s)%s" % (
+                ramo, a.nome, a.nc, a.geracao, a.linhagem, flag))
+            for filho in sorted(self.filhos(a.nome), key=lambda x: x.nome):
+                render(filho, depth + 1)
+
+        for raiz in sorted(self.raizes(), key=lambda x: (x.geracao or 0)):
+            render(raiz, 0)
+        return "\n".join(linhas)
+
+
+def main():
+    import sys
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    st = BrainState.carregar()
+    print("=" * 60)
+    print("C(n) — estado da rede NEXUS V3 (lido do BRAIN)")
+    print("=" * 60)
+    print("Agentes (registry = Agentes/, fonte unica): %d" % len(st.agentes))
+    print("\nCadeia hereditaria:")
+    print(st.arvore_texto())
+    print("\nPor estado: " + ", ".join("%s=%d" % (k, v) for k, v in st.por_estado().items()))
+    print("Operacionais (ativos): %d" % len(st.ativos()))
+
+
+if __name__ == "__main__":
+    main()
