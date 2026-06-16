@@ -129,12 +129,45 @@ class BrainState:
         return "\n".join(linhas)
 
 
+def indice_adrs(vault: Path = VAULT_PADRAO) -> str:
+    """Indice DERIVADO das ADRs, gerado do frontmatter (fonte unica = os proprios ADRs).
+    Projecao no sentido do ADR-0008: NAO editar a mao; regenerar com --adr-index."""
+    ddir = Path(vault) / "Decisoes"
+    itens = []
+    for r, _, fs in os.walk(ddir):
+        for f in sorted(fs):
+            if not f.endswith(".md"):
+                continue
+            fm = _frontmatter(Path(r, f).read_text(encoding="utf-8", errors="replace"))
+            if fm.get("tipo") != "adr":
+                continue
+            g = lambda k: (fm.get(k) or "").strip().strip('"').strip("'")
+            itens.append((g("id") or f[:-3], f[:-3], g("titulo"), g("status"), g("data")))
+    itens.sort(key=lambda x: x[0])
+    out = [
+        "---", "tipo: indice", "gerado_por: core.estado --adr-index",
+        "tags: [indice, decisoes, derivado]", "---", "",
+        "# 📐 Índice de Decisões (ADRs) — DERIVADO", "",
+        "> **Não editar à mão.** Projeção do frontmatter das ADRs (fonte única = cada ADR;",
+        "> ADR-0008). Regenerar: `python -m core.estado --adr-index > brain/Decisoes/INDEX.md`.",
+        "", "| ID | Decisão | Status | Data |", "|----|---------|--------|------|",
+    ]
+    for _id, base, tit, status, data in itens:
+        out.append("| [[Decisoes/%s\\|%s]] | %s | %s | %s |" % (base, _id, tit or "—", status or "—", data or "—"))
+    out.append("")
+    out.append("_%d decisões registradas._" % len(itens))
+    return "\n".join(out) + "\n"
+
+
 def main():
     import sys
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
+    if "--adr-index" in sys.argv[1:]:
+        print(indice_adrs(), end="")
+        return
     st = BrainState.carregar()
     print("=" * 60)
     print("C(n) — estado da rede NEXUS V3 (lido do BRAIN)")

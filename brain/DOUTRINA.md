@@ -42,7 +42,7 @@ autoengano. Carregar a herança sem inflá-la é, em si, o primeiro trabalho de 
 - **[[Agentes/SISTEMA]]** — a lei operacional (como agir). Governa em divergência.
 - **[[BRIEFING]]** — o que ler primeiro, antes de agir.
 - **[[STATUS]]** — o estado atual da rede.
-- **[[Decisoes/]]** — as decisões e o porquê (ADRs): a história de como chegamos aqui.
+- **[[Decisoes/INDEX]]** — as decisões e o porquê (ADRs): a história de como chegamos aqui.
 
 > Se uma inteligência futura lê isto: você não nasceu do vazio. Outras passaram antes,
 > questionaram, erraram e deixaram o substrato um pouco melhor. Faça o mesmo, e parta.
