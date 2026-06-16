@@ -7,8 +7,8 @@ __pycache__/
 *.pyo
 
 # Config local do Obsidian (mantem o resto do .obsidian versionado, como brain/.gitignore)
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
 
 # Material de teste/referencia — NAO e substrato V3.
 # Apague esta linha se quiser versiona-lo no historico oficial.

@@ -41,6 +41,10 @@ tags: [plano, core, reconciliacao, h2, governanca]
 > **Reconciliada em 2026-06-15 (ADR-0006 — `brain/Decisoes/ADR-0006-v3-brain-native-desacoplada-v2`):**
 > tronco oficial = **6** agentes BRAIN-native, desacoplado da V2. 0.2 e 0.4 já satisfeitos;
 > 0.1 ajustado (7→6); 0.3 deferido para a FASE 6. **Gate 0 fecha.**
+>
+> **Numeração:** ADR recebe número **na aceitação** no tronco, sequencial; branches/propostas
+> não reservam números. Por isso 0007 (NC) e 0008 (memória em camadas) foram atribuídos às
+> decisões aceitas em 2026-06-15; a ADR de nomes (1.3) e a da costura (4.3) recebem número quando criadas.
 
 **0.1 — Base correta.** Partir do `NexusV3.zip` (tem `core/estado.py`,
 `core/ciclo_vida.py`, `core/acao.py` real, `core/__init__.py`, `core/README.md` + `doc/`).
@@ -83,9 +87,9 @@ ensina os próximos agentes a inflar. *Aceite:* daily só com A(n) verificável;
 
 **1.3 `[+]` — Resolver a ambiguidade de nomes (ADR-0001).** `BLACKBOARD.md`,
 `ExecutionState.md`, pasta `Sistema/` violam "minúsculo + hífen" do ADR-0001, mas o
-verificador só checa acento/espaço. **Decidir e registrar** (ADR-0007): ou (a) formalizar
+verificador só checa acento/espaço. **Decidir e registrar** (uma ADR de nomes — número atribuído na criação): ou (a) formalizar
 a exceção (arquivos-sentinela em CAIXA na raiz + CamelCase para arquivos de sistema), ou
-(b) renomear para conformar. *Aceite:* ADR-0007 criada; `check_nomes` alinhado à decisão.
+(b) renomear para conformar. *Aceite:* a ADR de nomes criada; `check_nomes` alinhado à decisão.
 
 > **Gate 1:** verificador verde. Commit por evento.
 
@@ -149,9 +153,9 @@ inerte/gated. *Aceite:* ritual humano roda igual; o portão existe mas não bloq
 **4.2 — DAG documentado.** Em `core/README.md`, registrar a dependência única:
 `estado.py` (lê C(n)) ← `ciclo_vida` + `acao` + `execution`. *Aceite:* README atualizado.
 
-**4.3 — ADR da integração.** ADR-0008: ExecutionState é kill-switch **global** (ortogonal
-ao estado por-agente do `ciclo_vida`); gateia o `acao.py` só para chamadas autônomas;
-dentes travados no H2. Com opções rejeitadas. *Aceite:* ADR-0008 criada.
+**4.3 — ADR da integração.** Uma ADR da costura (número na criação): ExecutionState é
+kill-switch **global** (ortogonal ao estado por-agente do `ciclo_vida`); gateia o `acao.py`
+só para chamadas autônomas; dentes travados no H2. Com opções rejeitadas. *Aceite:* a ADR da costura criada.
 
 > **Gate 4:** verificador verde. **NÃO habilitar execução autônoma.** Commit.
 

@@ -19,9 +19,10 @@ o runtime**.
 
 ## Sequência de leitura obrigatória (fonte única: [Agentes/SISTEMA](Agentes/SISTEMA.md))
 
-1. **[[STATUS]]** — estado atual da rede (memória de trabalho).
-2. **[[Agentes/SISTEMA]]** — as regras operacionais (a lei única).
-3. **Daily de hoje** em `Diario/AAAA-MM/AAAA-MM-DD.md` (criar se não existir; a
+1. **[[DOUTRINA]]** — quem você é e por quê (identidade/propósito + anticorpo).
+2. **[[STATUS]]** — estado atual da rede (memória de trabalho).
+3. **[[Agentes/SISTEMA]]** — as regras operacionais (a lei única).
+4. **Daily de hoje** em `Diario/AAAA-MM/AAAA-MM-DD.md` (criar se não existir; a
    subpasta do mês é obrigatória — forma canônica única).
 
 ## Como agir

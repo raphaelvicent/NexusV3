@@ -18,7 +18,10 @@ tags: [status, panorama]
 - **Resumo:** Início oficial da **V3 BRAIN-native**, desacoplada da V2
   ([[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]]). Boot da 1ª instância confirmou o
   substrato (Regra Zero): 6 agentes, core roda, verde. Tronco de 6 ratificado; Grok/H2
-  deferidos p/ FASE 6; FASE 0 do PLANO-0001 reconciliada.
+  deferidos p/ FASE 6; FASE 0 do PLANO-0001 reconciliada. Criada a camada de doutrina
+  ([[DOUTRINA]]) e registradas as decisões de NC ([[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc]])
+  e de memória em camadas ([[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas]]),
+  destiladas de uma sessão filosófica externa.
 
 ## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
 
@@ -44,6 +47,8 @@ tags: [status, panorama]
 | [[Decisoes/ADR-0004-arquitetura-core-v3]] | Core V3 BRAIN-nativo (blackboard) | aceita |
 | [[Decisoes/ADR-0005-migracao-agentes-v2]] | Migração dos agentes V2 → BRAIN | aceita |
 | [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]] | V3 BRAIN-native desacoplada da V2 (início oficial) | aceita |
+| [[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc]] | Significado e mutabilidade do NC | aceita |
+| [[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas]] | Memória em camadas = projeções derivadas | aceita |
 
 ## 🐞 Problemas abertos
 
