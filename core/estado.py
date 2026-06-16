@@ -149,7 +149,7 @@ def indice_adrs(vault: Path = VAULT_PADRAO) -> str:
         "tags: [indice, decisoes, derivado]", "---", "",
         "# 📐 Índice de Decisões (ADRs) — DERIVADO", "",
         "> **Não editar à mão.** Projeção do frontmatter das ADRs (fonte única = cada ADR;",
-        "> ADR-0008). Regenerar: `python -m core.estado --adr-index > brain/Decisoes/INDEX.md`.",
+        "> ADR-0008). Regenerar: `python -m core.estado --adr-index` (escreve UTF-8).",
         "", "| ID | Decisão | Status | Data |", "|----|---------|--------|------|",
     ]
     for _id, base, tit, status, data in itens:
@@ -166,7 +166,9 @@ def main():
     except Exception:
         pass
     if "--adr-index" in sys.argv[1:]:
-        print(indice_adrs(), end="")
+        destino = VAULT_PADRAO / "Decisoes" / "INDEX.md"
+        destino.write_text(indice_adrs(), encoding="utf-8")
+        print("INDEX.md gerado em UTF-8: %s" % destino)
         return
     st = BrainState.carregar()
     print("=" * 60)
