@@ -5,7 +5,7 @@ nc: 3
 geracao: 4
 criado_por: Auditor
 linhagem: auditoria
-estado: latente
+estado: ativo
 trindade: false
 papel: "Especialista em estratégia de PI (linhagem de Auditoria)"
 inherited_context: []
@@ -61,10 +61,11 @@ Parecer estruturado em `doc/` (verificável); decisão de estratégia vira ADR (
 rejeitadas); achado/erro vira PROB. Reporta ao [[Agentes/Auditor]] e à Lei Zero.
 
 ## Estado
-- **estado:** latente
+- **estado:** ativo
 
 ## Historico (pratica que sedimenta identidade)
 - 2026-06-15 — Registrado por registrar_agente.py (ADR-0003). Criado pelo Auditor para a auditoria de estratégia de PI.
+- 2026-06-15 — Ativado (latente → ativo) pelo Auditor. Perfil restaurado após truncamento causado por read-modify-write (`ciclo_vida`) sobre cópia dessincronizada do mount — ver PROB de canal.
 
 ## 🔗 Cadeia de atualizacao
 > Ao mudar este bloco: 1. frontmatter `estado:` · 2. daily de hoje · 3. [[STATUS]].
