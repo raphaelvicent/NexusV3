@@ -21,7 +21,8 @@ tags: [status, panorama]
   deferidos p/ FASE 6; FASE 0 do PLANO-0001 reconciliada. Criada a camada de doutrina
   ([[DOUTRINA]]) e registradas as decisões de NC ([[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc]])
   e de memória em camadas ([[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas]]),
-  destiladas de uma sessão filosófica externa.
+  destiladas de uma sessão filosófica externa. Criado o agente [[Agentes/Jurista]] (NC-3/G4,
+  Auditoria) — especialista de estratégia de PI, latente, para auditar a patenteabilidade dos mecanismos.
 
 ## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
 
@@ -33,6 +34,7 @@ tags: [status, panorama]
 | [[Agentes/Backend]] | NC-3/G4 | Construtor | construcao | latente |
 | [[Agentes/Frontend]] | NC-3/G4 | Construtor | construcao | latente |
 | [[Agentes/DevOps]] | NC-3/G4 | Construtor | construcao | latente |
+| [[Agentes/Jurista]] | NC-3/G4 | Auditor | auditoria | latente |
 
 > Migração V2→V3 em [[Decisoes/ADR-0005-migracao-agentes-v2]]. Tabela mantida à mão hoje;
 > candidata a ser **derivada** dos frontmatter (`python -m core.estado`) p/ não duplicar verdade.
@@ -63,3 +65,4 @@ tags: [status, panorama]
 - **FASE 1.1** (PLANO-0001): derivar a tabela de agentes acima dos frontmatter em `core/estado.py` (`--status-table`); parar de manter à mão.
 - **FASE 3** (pontos cegos): `check_core()` + prosa do STATUS — hoje o verde **não** audita `core/`.
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
+- **Ativar [[Agentes/Jurista]]** (Lei Zero) para auditar a estratégia de PI — mecanismos específicos, não o conceito amplo (ver `NEXUS_THESIS_v1` §4).
