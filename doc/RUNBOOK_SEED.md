@@ -10,7 +10,9 @@
 ## Parte A — Iniciar o executor (uma vez)
 
 1. **Confirme o chão você mesmo** (Regra Zero), da raiz da V3:
-   `python -m core.estado` → deve listar **6 agentes**, `ativo=1`.
+   `python -m core.estado` → deve rodar, com cadeia íntegra a partir do Fundador e o
+   quadro de agentes/ativos **batendo com o `brain/STATUS.md`** (a contagem é do
+   substrato, não deste doc — corrigido 2026-07-01, com o BOOT_EXECUTOR_SEED).
    `python brain\_Scripts\verificar_integridade.py brain --hoje AAAA-MM-DD` → **0 erros**.
    Se não bater, pare — branch errado.
 2. **Abra uma instância nova do Auditor** e cole, como prompt inicial, o **Bloco I** de
