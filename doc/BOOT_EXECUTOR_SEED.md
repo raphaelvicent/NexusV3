@@ -31,9 +31,12 @@ PLANO_NEXUS_SEED** — a construção incremental da V3.1 pela instância-sement
    `python brain/_Scripts/verificar_integridade.py brain`.
 
 **REGRA ZERO — confirme o substrato, não confie nele**
-Esperado: `core.estado` lista **6 agentes**, cadeia a partir do Fundador, `ativo=1`
-(Auditor). Verificador exit 0. Se o core não rodar ou o verde não bater, **PARE e avise a
-Lei Zero** — você está num branch incompleto. O substrato manda mais que qualquer doc.
+Esperado: `core.estado` roda e a cadeia é íntegra a partir do Fundador; o quadro de
+agentes/ativos deve **bater com o STATUS** — a contagem é do substrato, não deste doc
+(não duplicar verdade; ADR-0008; corrigido 2026-07-01, o hardcode "6/ativo=1" desatualizou
+quando o Jurista nasceu). Verificador exit 0. Se o core não rodar ou o verde não bater,
+**PARE e avise a Lei Zero** — você está num branch incompleto. O substrato manda mais que
+qualquer doc.
 
 **O QUE VOCÊ JÁ SABE (não reabrir)**
 - `PLANO_NEXUS_SEED` §2 traz as decisões consolidadas; §3 traz **o que foi rejeitado**
