@@ -66,6 +66,18 @@ convenção apodrece — **enforce por construção**.
 - **Desativação sem cascata:** deixaria filhos `ativos` órfãos de governança sob um pai
   `latente` — exatamente o estado que `check_cascata()` torna vermelho.
 
+## Emenda de precisão (2026-07-02, descoberta na implementação — FASE 3.2)
+
+O enunciado do check ("nenhum `ativo` sob ancestral `latente`, exceto Trindade") ganhou
+precisão ao virar código: aplicado literalmente, tornaria VERMELHO o estado canônico do
+tronco — Jurista `ativo` sob Fundador `latente` —, sendo que o Fundador em repouso é o
+normal do soberano (ADR-0009), não uma ordem de cascata. O invariante enforçado é:
+**nenhum agente não-Trindade `ativo` sob ancestral não-operacional, com escopo até o
+primeiro ancestral-Trindade (inclusive)** — a latência acima da Trindade é soberana e
+não conta como cascata. Descoberta, não design novo: a decisão permanece; muda a
+formalização do check (`check_cascata()`); a cascata de arrasto para nos membros da
+Trindade e não desce além deles (a subárvore deles permanece sob a governança deles).
+
 ## Relacionado
 
 [[Decisoes/ADR-0009-protocolo-de-genese-da-trindade]] · [[Decisoes/ADR-0010-heranca-cognitiva-derivada]] ·

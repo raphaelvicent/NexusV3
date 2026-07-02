@@ -23,6 +23,13 @@ externas (OPUS/FABLE) e dos pareceres do AUDITOR:
      NC/G 5/1 - 4/2 - 4/3, nenhum arquivado/banido.
  11. Bloco de agente completo (PROB-0003 regra 3): todo Agentes/*.md (tipo: agente)
      termina na secao 'Cadeia de atualizacao' — pega truncamento de corpo.
+ 12. Cascata (ADR-0011, FASE 3.2): nenhum NAO-Trindade 'ativo' sob ancestral
+     nao-operacional, com escopo ate o primeiro ancestral-Trindade inclusive
+     (emenda de precisao: a latencia soberana acima da Trindade nao e cascata).
+ 13. Heranca derivada (ADR-0010, FASE 3.1): agente com `heranca: derivada` tem
+     bundle em _Derivado/ coerente com a politica (fonte unica: registrar_agente
+     .heranca_esperada); bundle orfao ou divergente = ERRO. Tronco sem o campo =
+     grandfathered.
 
 Exit 1 se houver ERRO; 0 caso contrario. Roda no fechar-dia.
 Uso: python _Scripts/verificar_integridade.py [vault] [--hoje AAAA-MM-DD]
@@ -427,6 +434,89 @@ def check_bloco_agente(vault):
         oks.append("Blocos de agente completos (terminam na Cadeia de atualizacao)")
 
 
+def check_cascata(vault):
+    """ADR-0011 (com a emenda de precisao de 2026-07-02): nenhum agente NAO-Trindade
+    'ativo' sob ancestral nao-operacional. O escopo da caminhada vai ate o PRIMEIRO
+    ancestral-Trindade (inclusive) — a latencia soberana acima dele (ex.: Fundador em
+    repouso) nao e cascata e nao conta."""
+    agentes = _agentes_frontmatter(vault)
+    if not agentes:
+        return
+    problemas = []
+    for nome, fm in sorted(agentes.items()):
+        if str(fm.get("trindade", "")).strip().lower() == "true":
+            continue
+        if fm.get("estado", "").strip() != "ativo":
+            continue
+        atual = fm.get("criado_por", "").strip().strip('"')
+        guarda = 0
+        while atual and atual in agentes and guarda < 12:
+            afm = agentes[atual]
+            est = afm.get("estado", "").strip()
+            trin = str(afm.get("trindade", "")).strip().lower() == "true"
+            if est != "ativo":
+                problemas.append("%s 'ativo' sob ancestral %s '%s' — cascata violada (ADR-0011)"
+                                 % (nome, atual, est))
+                break
+            if trin:
+                break  # primeiro ancestral-Trindade esta ativo: escopo encerrado
+            atual = afm.get("criado_por", "").strip().strip('"')
+            guarda += 1
+    if problemas:
+        erros.append("Cascata de latencia (ADR-0011) (%d):\n      " % len(problemas) + "\n      ".join(problemas))
+    else:
+        oks.append("Cascata coerente (nenhum ativo sob ancestral nao-operacional, ADR-0011)")
+
+
+def check_heranca(vault):
+    """ADR-0010: agente com `heranca: derivada` deve ter bundle em _Derivado/ igual ao
+    que a politica canonica gera (fonte unica = registrar_agente.heranca_esperada).
+    Bundle orfao, ausente ou divergente = ERRO. Agentes sem o campo = grandfathered."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from registrar_agente import heranca_esperada, bundle_rel, BUNDLE_DIR
+    except Exception as e:
+        erros.append("check_heranca: nao importou a politica de registrar_agente.py (%s)" % e)
+        return
+    agentes = _agentes_frontmatter(vault)
+    if not agentes:
+        return
+    regime = {n for n, fm in agentes.items()
+              if fm.get("heranca", "").strip() == "derivada"}
+    problemas = []
+    for nome in sorted(regime):
+        bpath = os.path.join(vault, bundle_rel(nome))
+        if not os.path.isfile(bpath):
+            problemas.append("%s: heranca 'derivada' sem bundle (%s ausente)"
+                             % (nome, bundle_rel(nome).replace(os.sep, "/")))
+            continue
+        txt = ler(bpath)
+        secoes = {}
+        for bloco in txt.split("\n## ")[1:]:
+            titulo = bloco.splitlines()[0].strip()
+            secoes[titulo] = WIKILINK.findall(bloco)
+        cadeia_lida = next((v for k, v in secoes.items() if k.startswith("Cadeia de linhagem")), None)
+        camadas_lidas = next((v for k, v in secoes.items() if k.startswith("Camadas canonicas")), None)
+        cadeia_esp, camadas_esp = heranca_esperada(agentes, nome)
+        if cadeia_lida != cadeia_esp:
+            problemas.append("%s: cadeia do bundle %r != derivada da linhagem %r"
+                             % (nome, cadeia_lida, cadeia_esp))
+        if camadas_lidas != camadas_esp:
+            problemas.append("%s: camadas do bundle %r != politica por NC %r"
+                             % (nome, camadas_lidas, camadas_esp))
+    ddir = os.path.join(vault, BUNDLE_DIR)
+    if os.path.isdir(ddir):
+        for f in sorted(os.listdir(ddir)):
+            m = re.match(r"heranca-(.+)\.md$", f)
+            if m and m.group(1) not in regime:
+                problemas.append("bundle orfao: %s/%s (agente %r fora do regime 'heranca: derivada')"
+                                 % (BUNDLE_DIR, f, m.group(1)))
+    if problemas:
+        erros.append("Heranca derivada (ADR-0010) (%d):\n      " % len(problemas) + "\n      ".join(problemas))
+    else:
+        oks.append("Heranca derivada coerente (%d no regime; tronco grandfathered)" % len(regime))
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     hoje = date.today()
@@ -444,6 +534,8 @@ def main():
     check_agentes_linhagem(vault)
     check_trindade(vault)
     check_bloco_agente(vault)
+    check_cascata(vault)
+    check_heranca(vault)
     check_status(vault)
     check_status_prosa(vault)
     check_daily(vault, hoje)

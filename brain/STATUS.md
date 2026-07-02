@@ -29,6 +29,13 @@ tags: [status, panorama]
   ativação), [[Decisoes/ADR-0010-heranca-cognitiva-derivada|ADR-0010]] (herança derivada)
   e [[Decisoes/ADR-0011-governanca-por-latencia-em-cascata|ADR-0011]] (cascata/auditoria
   vertical) — INDEX regenerado; "Decisões recentes" deduplicada para ponteiro ao índice.
+  **FASE 3 concluída na mesma data** (commit pendente): mecanismos no core — herança
+  derivada (`registrar_agente.py` gera bundle em `_Derivado/`, campo `heranca: derivada`,
+  política `heranca_esperada()` como fonte única; `check_heranca()`) e cascata/portão
+  (`ciclo_vida`: `--autorizado-por`, cascata com Trindade isenta de arrasto, guarda
+  anti-truncamento do PROB-0003; `check_cascata()`); **emenda de precisão na ADR-0011**
+  (escopo até o primeiro ancestral-Trindade); **10 provas no rig** (mecanismo + teste
+  negativo por mecanismo); tronco grandfathered, verde com 14 checks. Sem H2.
 
 ## 🗓️ Dia anterior (2026-07-01)
 
@@ -79,8 +86,11 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 
 ## 🚀 Próximo passo
 
-- **FASE 3** (PLANO_NEXUS_SEED): construir o que as ADRs decidiram — 3.1 herança derivada
-  (`registrar_agente.py` gera bundle + `check_heranca()`), 3.2 cascata/pré-condição de
-  ativação (`ciclo_vida` + `check_cascata()`), cada mecanismo com teste negativo. Sem H2.
+- **FASE 4** (PLANO_NEXUS_SEED): a instância-semente — 4.1 layout isolado
+  `seed-0001/{brain,core}` (pasta-irmã, sem wikilink à ancestral, sem repo aninhado);
+  4.2 gênese mínima com o **Fundador invocado pela Lei Zero** (Bloco II; DNA já decidido:
+  construir-se como a V3.1); 4.3 a prova — Observador avalia, Auditor ativa e desativa o
+  Construtor (cascata), ancestral observa read-only. Gate 4: verde na semente, zero
+  interferência no tronco.
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.
