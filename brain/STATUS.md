@@ -41,7 +41,16 @@ tags: [status, panorama]
   próprios) + `core/` irmão (cópia fina); `--vault` no `core.estado` canônico =
   observação **read-only** (recusa projeções por construção); **5 provas de
   isolamento** (canônico cego e inalterado; semente com verde e core próprios).
-  4.2 pausada: gênese é ato do Fundador (Bloco II, invocação da Lei Zero).
+  **FASES 4.2 e 4.3 concluídas e GATE 4 FECHADO** na mesma data: gênese pelo Fundador
+  (Bloco II, sob a Lei Zero — **auditada: aprovada**), Observador criado pelo Auditor
+  da semente, e a **PROVA** executada sob escalonamento humano — recusa do portão ao
+  vivo → parecer de prontidão do Observador → ativação do Construtor autorizada →
+  desativação; verificador da semente 0 erros nas duas rodadas; ancestral observou
+  read-only (4 agentes, 2 ativos ao fim). **Primeira colisão real** capturada pela
+  prova: tabela derivada stale sem detecção →
+  [[Problemas/PROB-0006-projecao-derivada-diverge-sem-deteccao]] (aberto — é o
+  próximo tijolo). [[Problemas/PROB-0005-obsidian-resolve-basename-cruzando-vaults]]
+  (vista do grafo) aberto e resolvido no dia.
 
 ## 🗓️ Dia anterior (2026-07-01)
 
@@ -89,18 +98,21 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 | [[Problemas/PROB-0001-numero-do-cap]] | Número do cap incoerente entre docs V3 | crítica |
 | [[Problemas/PROB-0002-registries-divergentes]] | Dois registries divergentes na V2 | alta |
 | [[Problemas/PROB-0003-mount-trunca-arquivo]] | Read-modify-write sobre mount trunca arquivo (perda de dados) | alta |
+| [[Problemas/PROB-0006-projecao-derivada-diverge-sem-deteccao]] | Projeção derivada diverge do frontmatter sem detecção | alta |
 
 ## 🚀 Próximo passo
 
-- **FASE 4.2 — restante** (gênese executada pelo Fundador em 2026-07-02 e **auditada:
-  aprovada**): o Auditor da semente cria o **Observador** — novo agente da *semente*,
-  NC-3, geração 4, linhagem auditoria, via `registrar_agente.py` da própria semente
-  (comando preparado pelo executor, executado pela Lei Zero); rede pronta para a prova.
-  *(Nota de forma: token "NC-x/Gy" em prosa do STATUS só para agentes DESTE tronco — o
-  `check_status_prosa` pareia com o nome conhecido mais próximo e acusaria falso
-  positivo para agentes de outra instância.)*
-- **FASE 4.3**: a prova sob escalonamento humano (Observador avalia → Auditor ativa →
-  desativa → cascata); ancestral observa read-only; a daily da semente documenta a
-  **primeira colisão** — é ela que escolhe o próximo tijolo (não antecipar H2).
+- **Tijolo escolhido pela primeira colisão** (PROVA 4.3 →
+  [[Problemas/PROB-0006-projecao-derivada-diverge-sem-deteccao]]): `check_tabela_derivada()`
+  no verificador (regenera a projeção em memória e compara com o bloco entre
+  marcadores; divergência = ERRO), com teste negativo; espelhar na semente. **Não é
+  H2** — a colisão pediu um check, não serialização.
+- **FASE 5** (quando couber, Lei Zero): 5.1 PROB-0001 (número do cap — segue
+  bloqueante para patente); 5.2 desacoplar a semente → V3.1 oficial **só na
+  maturidade** (apta a gestar seed-0002).
+- **Semente**: com o fix espelhado, começa a construção sob o DNA dela (Auditoria de
+  pé; Construtor latente sob o portão). *(Nota de forma: token "NC-x/Gy" em prosa
+  deste STATUS só para agentes deste tronco — evita falso positivo do
+  `check_status_prosa`.)*
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.
