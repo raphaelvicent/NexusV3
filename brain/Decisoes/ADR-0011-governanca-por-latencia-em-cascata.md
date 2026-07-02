@@ -66,6 +66,9 @@ convenção apodrece — **enforce por construção**.
 - **Desativação sem cascata:** deixaria filhos `ativos` órfãos de governança sob um pai
   `latente` — exatamente o estado que `check_cascata()` torna vermelho.
 
+> Nota: a ADR-0009 recebeu emenda análoga em 2026-07-02 sobre a camada de VISTA do
+> isolamento (resolução por basename do Obsidian — [[Problemas/PROB-0005-obsidian-resolve-basename-cruzando-vaults]]).
+
 ## Emenda de precisão (2026-07-02, descoberta na implementação — FASE 3.2)
 
 O enunciado do check ("nenhum `ativo` sob ancestral `latente`, exceto Trindade") ganhou

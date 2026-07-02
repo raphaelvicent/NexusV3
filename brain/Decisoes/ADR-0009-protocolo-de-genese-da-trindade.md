@@ -71,6 +71,20 @@ O tronco atual não nasceu por este protocolo (foi migrado da V2 — [[Decisoes/
 - **Repo git aninhado para a semente:** git ignora conteúdo de repo aninhado — a semente
   ficaria invisível ao log da ancestral exatamente no período em que é construída por ela.
 
+## Emenda de precisão (2026-07-02, descoberta na gênese — PROB-0005)
+
+O aceite do layout isolado ("dois clusters desconexos no Obsidian; nenhum wikilink
+cruza") tem **duas camadas**, e a decisão original só governava uma. *Substrato*:
+nenhum link textual cruza vaults — verificado nas duas direções e mantido. *Vista*: o
+resolvedor do Obsidian opera por basename sobre a vault-raiz inteira, e os nomes
+canônicos duplicados **por design** (STATUS, DOUTRINA, Agentes/…) geram arestas
+cruzadas no grafo da raiz. A desconexão da vista realiza-se por **exclusão explícita
+da pasta da instância aninhada na vault-raiz** (`.obsidian/app.json` →
+`userIgnoreFilters`), que passa a ser **passo obrigatório do layout** (FASE 4.1) para
+toda instância futura; a instância navega-se como vault própria. Links **jamais**
+ganham prefixo da pasta da instância — quebraria o desacoplamento da FASE 5.2.
+Registro: [[Problemas/PROB-0005-obsidian-resolve-basename-cruzando-vaults]].
+
 ## Relacionado
 
 [[Decisoes/ADR-0003-padrao-registro-agentes]] · [[Decisoes/ADR-0005-migracao-agentes-v2]] ·

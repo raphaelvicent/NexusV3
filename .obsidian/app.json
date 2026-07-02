@@ -1,1 +1,5 @@
-{}
+{
+  "userIgnoreFilters": [
+    "seed-0001/"
+  ]
+}
