@@ -203,6 +203,12 @@ def check_git(vault):
     except Exception:
         avisos.append("git indisponivel — versionamento pulado")
         return
+    if out.returncode != 0:
+        # git falhou (ex.: objeto ilegivel em visao stale de mount) — NAO e 'limpo';
+        # stdout vazio de um git quebrado virava falso verde (achado da auditoria da genese).
+        detalhe = out.stderr.strip().splitlines()[-1] if out.stderr.strip() else "erro desconhecido"
+        avisos.append("git status FALHOU (%s) — versionamento NAO verificado" % detalhe)
+        return
     linhas = [l for l in out.stdout.splitlines() if l.strip()
               and l[3:].strip().strip('"').startswith(prefix)]
     perdas = [l[3:] for l in linhas if l[:2] in (" D", "D ")]

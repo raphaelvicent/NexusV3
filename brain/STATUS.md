@@ -92,12 +92,10 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 
 ## 🚀 Próximo passo
 
-- **FASE 4.2** (PLANO_NEXUS_SEED): gênese mínima da semente — **Lei Zero invoca o
-  Fundador** (Bloco II do `doc/BOOT_EXECUTOR_SEED.md`, instância separada, com acesso à
-  pasta da V3): DNA em `seed-0001/brain/` (propósito decidido: construir-se como a
-  V3.1), Fundador + Auditor semeados, Observador criado pelo Auditor, Construtor
-  semeado **latente**. Aceite: `python -m core.estado --vault seed-0001/brain` lista a
-  rede; verde próprio da semente.
+- **FASE 4.2 — restante** (gênese executada pelo Fundador em 2026-07-02 e **auditada:
+  aprovada**; commit da Lei Zero): o Auditor da semente cria o **Observador** (NC-3/G4,
+  linhagem auditoria, via `registrar_agente.py` da semente, comando preparado pelo
+  executor e executado pela Lei Zero); rede pronta para a prova.
 - **FASE 4.3**: a prova sob escalonamento humano (Observador avalia → Auditor ativa →
   desativa → cascata); ancestral observa read-only; a daily da semente documenta a
   **primeira colisão** — é ela que escolhe o próximo tijolo (não antecipar H2).
