@@ -19,5 +19,8 @@ tags: [indice, decisoes, derivado]
 | [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2\|ADR-0006]] | V3 BRAIN-native desacoplada da V2: tronco de 6 agentes como inicio oficial | aceita | 2026-06-15 |
 | [[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc\|ADR-0007]] | Significado e mutabilidade do Nivel Contextual (NC) | aceita | 2026-06-15 |
 | [[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas\|ADR-0008]] | Memoria em camadas como projecoes derivadas (fonte unica, carga por NC) | aceita | 2026-06-15 |
+| [[Decisoes/ADR-0009-protocolo-de-genese-da-trindade\|ADR-0009]] | Protocolo de genese da Trindade: portao na ativacao, eixo de autoridade assimetrico | aceita | 2026-07-02 |
+| [[Decisoes/ADR-0010-heranca-cognitiva-derivada\|ADR-0010]] | Heranca cognitiva derivada da linhagem, projetada por NC, enforcada por construcao | aceita | 2026-07-02 |
+| [[Decisoes/ADR-0011-governanca-por-latencia-em-cascata\|ADR-0011]] | Governanca por latencia em cascata + auditoria vertical (o eixo auditoria->construcao) | aceita | 2026-07-02 |
 
-_8 decisões registradas._
+_11 decisões registradas._

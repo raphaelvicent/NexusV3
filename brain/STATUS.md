@@ -23,7 +23,12 @@ tags: [status, panorama]
   rig do HEAD (6/6): gerada==frontmatter, idempotência, derivação real, tamper na tabela
   → `check_status_prosa` VERMELHO → regeneração cura, marcadores ausentes → exit 1.
   Método novo: verificação em sandbox via rig de `git archive HEAD` (imune ao mount
-  stale do PROB-0003).
+  stale do PROB-0003). **FASE 2 concluída na mesma data** (commit pendente): as três
+  ADRs de fundamento da semente formalizadas com opções rejeitadas —
+  [[Decisoes/ADR-0009-protocolo-de-genese-da-trindade|ADR-0009]] (gênese; portão na
+  ativação), [[Decisoes/ADR-0010-heranca-cognitiva-derivada|ADR-0010]] (herança derivada)
+  e [[Decisoes/ADR-0011-governanca-por-latencia-em-cascata|ADR-0011]] (cascata/auditoria
+  vertical) — INDEX regenerado; "Decisões recentes" deduplicada para ponteiro ao índice.
 
 ## 🗓️ Dia anterior (2026-07-01)
 
@@ -56,18 +61,13 @@ tags: [status, panorama]
 > mão**; regenerar: `python -m core.estado --status-table` (escreve UTF-8). Migração
 > V2→V3 em [[Decisoes/ADR-0005-migracao-agentes-v2]].
 
-## 📐 Decisões recentes
+## 📐 Decisões
 
-| ID | Título | Status |
-|----|--------|--------|
-| [[Decisoes/ADR-0001-convencao-de-nomes]] | Convenção de nomes | aceita |
-| [[Decisoes/ADR-0002-unidade-de-organizacao]] | Unidade = contexto (runtime) | aceita |
-| [[Decisoes/ADR-0003-padrao-registro-agentes]] | Padrão de registro de agentes | aceita |
-| [[Decisoes/ADR-0004-arquitetura-core-v3]] | Core V3 BRAIN-nativo (blackboard) | aceita |
-| [[Decisoes/ADR-0005-migracao-agentes-v2]] | Migração dos agentes V2 → BRAIN | aceita |
-| [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]] | V3 BRAIN-native desacoplada da V2 (início oficial) | aceita |
-| [[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc]] | Significado e mutabilidade do NC | aceita |
-| [[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas]] | Memória em camadas = projeções derivadas | aceita |
+Lista única e **derivada**: [[Decisoes/INDEX]] (fonte = frontmatter de cada ADR;
+regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
+[[Decisoes/ADR-0009-protocolo-de-genese-da-trindade|ADR-0009]] ·
+[[Decisoes/ADR-0010-heranca-cognitiva-derivada|ADR-0010]] ·
+[[Decisoes/ADR-0011-governanca-por-latencia-em-cascata|ADR-0011]].
 
 ## 🐞 Problemas abertos
 
@@ -79,8 +79,8 @@ tags: [status, panorama]
 
 ## 🚀 Próximo passo
 
-- **FASE 2** (PLANO_NEXUS_SEED): as três ADRs de fundamento — 2.1 protocolo de gênese da
-  Trindade (portão na ativação; eixo assimétrico), 2.2 herança cognitiva derivada,
-  2.3 governança por latência em cascata. Números atribuídos na aceitação.
+- **FASE 3** (PLANO_NEXUS_SEED): construir o que as ADRs decidiram — 3.1 herança derivada
+  (`registrar_agente.py` gera bundle + `check_heranca()`), 3.2 cascata/pré-condição de
+  ativação (`ciclo_vida` + `check_cascata()`), cada mecanismo com teste negativo. Sem H2.
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.
