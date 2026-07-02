@@ -5,7 +5,7 @@ nc: 3
 geracao: 4
 criado_por: Auditor
 linhagem: auditoria
-estado: latente
+estado: ativo
 trindade: false
 heranca: derivada
 papel: ""

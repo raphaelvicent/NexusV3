@@ -14,16 +14,18 @@ tags: [status, panorama, seed]
 
 ## Estado
 
-- **Fase:** gênese executada em 2026-07-02 (ato do Fundador, sob invocação da Lei
-  Zero, com objetivo confirmado pela Lei Zero antes da escrita): DNA em [[DOUTRINA]],
-  lei operacional em [[Agentes/SISTEMA]], boot em [[BRIEFING]]; Trindade semeada com
-  herança derivada (bundles em `_Derivado/`); daily da gênese em
-  [[Diario/2026-07/2026-07-02]]. Rede: 3 agentes, 1 ativo.
-- **Aguardando:** criação do Observador (NC-3/G4, linhagem auditoria, via
-  `_Scripts/registrar_agente.py`) e preparação da rede — a rede está com a guardiã
-  da verificação desde o encerramento do ato; depois, a prova da ativação
-  (ativar → desativar → cascata) sob escalonamento humano, documentando aqui e na
-  daily a **primeira colisão**.
+- **Fase:** gênese (ato do Fundador) **e PROVA 4.3 executadas em 2026-07-02**. A prova,
+  sob escalonamento humano: recusa do portão demonstrada → parecer de prontidão do
+  Observador → ativação do Construtor autorizada pelo Auditor → desativação (cascata
+  trivial — sub-rede de construção vazia). A(n) completas na daily
+  [[Diario/2026-07/2026-07-02]]. Rede: 4 agentes, 2 ativos (Auditor, Observador);
+  Construtor latente sob o portão.
+- **Primeira colisão registrada** (daily de 2026-07-02): a tabela derivada deste
+  STATUS ficou stale após as transições e o verificador não acusou — causa-raiz
+  devolvida ao ferramental da rede-mãe (PROB-0006 de lá); o fix (check de coerência
+  da projeção) chegará pela linhagem e será espelhado aqui.
+- **Próximo:** com o fix espelhado, começa a construção sob o DNA ([[DOUTRINA]]) rumo
+  à maturidade (gestar uma `seed-0002` pelo mesmo protocolo).
 
 ## Propósito desta instância
 
@@ -40,7 +42,7 @@ descendente.
 | [[Agentes/Fundador]] | NC-5/G1 | — (nexus init) | fundacao | latente |
 | [[Agentes/Auditor]] | NC-4/G2 | Fundador | auditoria | ativo |
 | [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | latente |
-| [[Agentes/Observador]] | NC-3/G4 | Auditor | auditoria | latente |
+| [[Agentes/Observador]] | NC-3/G4 | Auditor | auditoria | ativo |
 <!-- TABELA-AGENTES:DERIVADA:FIM -->
 
 > Tabela **DERIVADA** do frontmatter (fonte única) — **não editar à mão**; regenerar:
@@ -54,5 +56,8 @@ rede-mãe (ADR-0009/0010/0011 — fato de linhagem, registrado em [[DOUTRINA]]).
 
 ## 🐞 Problemas abertos
 
-Nenhum. `Problemas/` nasce com a primeira colisão (quarentena cognitiva —
-[[Agentes/SISTEMA]] §3).
+Nenhum **próprio**: a primeira colisão (2026-07-02, PROVA 4.3 — tabela derivada stale
+sem detecção) tem causa-raiz no ferramental herdado e está registrada na rede-mãe
+(PROB-0006 de lá; referência textual — vaults não se linkam). O fato vive na daily
+[[Diario/2026-07/2026-07-02]]. `Problemas/` desta instância nasce com a primeira
+colisão de causa própria (quarentena cognitiva — [[Agentes/SISTEMA]] §3).
