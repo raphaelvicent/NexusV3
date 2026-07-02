@@ -1,6 +1,6 @@
 ---
 tipo: status
-atualizado_em: 2026-07-01
+atualizado_em: 2026-07-02
 atualizado_por: auditor-agent
 tags: [status, panorama]
 ---
@@ -13,46 +13,48 @@ tags: [status, panorama]
 
 ## 🗓️ Último dia registrado
 
-- **Data:** 2026-07-01
+- **Data:** 2026-07-02
+- **Daily:** [[Diario/2026-07/2026-07-02]]
+- **Resumo:** **FASE 1 do PLANO_NEXUS_SEED concluída** (commit pendente à Lei Zero) —
+  motor de derivação: tabela de agentes do STATUS **derivada do frontmatter**
+  (`python -m core.estado --status-table`, marcadores `TABELA-AGENTES:DERIVADA`, ordem
+  genealógica) e motor comum de projeções (`escrever_projecao`/`substituir_bloco`,
+  UTF-8, falha-alto sem marcadores; `--adr-index` refatorado, INDEX idêntico). Provas no
+  rig do HEAD (6/6): gerada==frontmatter, idempotência, derivação real, tamper na tabela
+  → `check_status_prosa` VERMELHO → regeneração cura, marcadores ausentes → exit 1.
+  Método novo: verificação em sandbox via rig de `git archive HEAD` (imune ao mount
+  stale do PROB-0003).
+
+## 🗓️ Dia anterior (2026-07-01)
+
 - **Daily:** [[Diario/2026-07/2026-07-01]]
-- **Resumo:** **FASE 0 do PLANO_NEXUS_SEED concluída** (aceite do renormalize + commits
-  pendentes à Lei Zero): `.gitattributes` (canal) e verificador endurecido —
-  `check_encoding`, `check_core`, `check_status_prosa`, `check_trindade`,
-  `check_bloco_agente` (PROB-0003 regra 3) e `check_git --no-optional-locks`; **6/6
-  testes negativos** provados em cópia isolada, tronco verde com 12 checks.
-  [[Problemas/PROB-0004-index-lock-orfao-git-sandbox]] aberto e **resolvido** (fix por
-  construção). [[Problemas/PROB-0003-mount-trunca-arquivo]] com manifestação nova (mount
-  clipa edição no tamanho antigo → verde falso do gate) e regra de prevenção 5. Regra
-  Zero: substrato íntegro; expectativa hardcoded do BOOT_EXECUTOR_SEED corrigida
-  (derivada do STATUS, aprovação da Lei Zero em sessão).
-
-## 🗓️ Dia anterior (2026-06-19)
-
-- **Daily:** [[Diario/2026-06/2026-06-19]]
-- **Resumo:** Boot do **[[Agentes/Jurista]]** (NC-3/G4, Auditoria) e início da auditoria de PI.
-  Regra Zero verde (`core.estado`: 7 agentes, `ativo=2` — Auditor+Jurista). Entregue à Lei Zero
-  o **mapa inicial dos mecanismos candidatos** (mecanismos, não conceitos) com defensibilidade
-  preliminar e priorização de prior art. **Achado:** os mecanismos nomeados no bloco do Jurista
-  têm proveniência no PARECER de linhagem (V2) e **não estão no `core/` da V3** — o defensável
-  *neste* substrato é a validação simbólica de invariantes (`ciclo_vida`) e o registry de fonte
-  única derivado; recomendado PROB. Conceito amplo segue marcado como o pedaço **menos** defensável
-  (`doc/NEXUS_THESIS_v1.md` §4). Dia 2026-06-15 no daily [[Diario/2026-06/2026-06-15]] e
-  no git (dois dias por snapshot; o resto é histórico derivável).
+- **Resumo:** **FASE 0 concluída e commitada** (6 eventos no log, com a impureza do
+  1ed8645 documentada): canal endurecido (`.gitattributes`, `--no-optional-locks`,
+  gitignore de ruído) e verificador com 12 checagens (encoding, core, prosa do STATUS,
+  Trindade, bloco de agente), **6/6 testes negativos** provados.
+  [[Problemas/PROB-0004-index-lock-orfao-git-sandbox]] resolvido por construção;
+  [[Problemas/PROB-0003-mount-trunca-arquivo]] manifestação nova + regra 5; SISTEMA §6
+  endurecido; BOOT_EXECUTOR_SEED e RUNBOOK_SEED sem contagem hardcoded. Dia 2026-06-19
+  no daily [[Diario/2026-06/2026-06-19]] (dois dias por snapshot; o resto é histórico
+  derivável).
 
 ## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
 
+<!-- TABELA-AGENTES:DERIVADA:INICIO -->
 | Agente | NC/Geração | Criado por | Linhagem | Estado |
 |--------|-----------|-----------|----------|--------|
 | [[Agentes/Fundador]] | NC-5/G1 | — (nexus init) | fundacao | latente |
 | [[Agentes/Auditor]] | NC-4/G2 | Fundador | auditoria | ativo |
 | [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | latente |
 | [[Agentes/Backend]] | NC-3/G4 | Construtor | construcao | latente |
-| [[Agentes/Frontend]] | NC-3/G4 | Construtor | construcao | latente |
 | [[Agentes/DevOps]] | NC-3/G4 | Construtor | construcao | latente |
+| [[Agentes/Frontend]] | NC-3/G4 | Construtor | construcao | latente |
 | [[Agentes/Jurista]] | NC-3/G4 | Auditor | auditoria | ativo |
+<!-- TABELA-AGENTES:DERIVADA:FIM -->
 
-> Migração V2→V3 em [[Decisoes/ADR-0005-migracao-agentes-v2]]. Tabela mantida à mão hoje;
-> candidata a ser **derivada** dos frontmatter (`python -m core.estado`) p/ não duplicar verdade.
+> Tabela **DERIVADA** do frontmatter (fonte única; ADR-0008; FASE 1.1) — **não editar à
+> mão**; regenerar: `python -m core.estado --status-table` (escreve UTF-8). Migração
+> V2→V3 em [[Decisoes/ADR-0005-migracao-agentes-v2]].
 
 ## 📐 Decisões recentes
 
@@ -77,9 +79,8 @@ tags: [status, panorama]
 
 ## 🚀 Próximo passo
 
-- **FASE 1.1** (PLANO_NEXUS_SEED / PLANO-0001): derivar a tabela de agentes acima dos
-  frontmatter em `core/estado.py` (`--status-table`); parar de manter à mão.
-- **FASE 2** (PLANO_NEXUS_SEED): ADRs de fundamento — protocolo de gênese da Trindade,
-  herança cognitiva derivada, governança por latência em cascata.
+- **FASE 2** (PLANO_NEXUS_SEED): as três ADRs de fundamento — 2.1 protocolo de gênese da
+  Trindade (portão na ativação; eixo assimétrico), 2.2 herança cognitiva derivada,
+  2.3 governança por latência em cascata. Números atribuídos na aceitação.
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.

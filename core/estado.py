@@ -159,6 +159,54 @@ def indice_adrs(vault: Path = VAULT_PADRAO) -> str:
     return "\n".join(out) + "\n"
 
 
+# --- motor de projecoes derivadas (FASE 1.2; ADR-0008) -------------------------
+# Fonte unica = frontmatter. Projecao e gerada, marcada como derivada e regeneravel;
+# escreve sempre UTF-8 (nunca via shell — PROB do INDEX em UTF-16).
+
+MARCA_TABELA_INICIO = "<!-- TABELA-AGENTES:DERIVADA:INICIO -->"
+MARCA_TABELA_FIM = "<!-- TABELA-AGENTES:DERIVADA:FIM -->"
+
+
+def escrever_projecao(destino: Path, conteudo: str) -> None:
+    """Projecao-ARQUIVO: o arquivo inteiro e derivado (ex.: Decisoes/INDEX.md)."""
+    Path(destino).write_text(conteudo, encoding="utf-8")
+
+
+def substituir_bloco(arquivo: Path, inicio: str, fim: str, novo: str) -> None:
+    """Projecao-BLOCO: regenera so o trecho entre marcadores de um arquivo vivo
+    (ex.: tabela de agentes no STATUS). Falha alto se os marcadores faltarem —
+    nao adivinha onde escrever."""
+    arquivo = Path(arquivo)
+    txt = arquivo.read_text(encoding="utf-8")
+    i, f = txt.find(inicio), txt.find(fim)
+    if i == -1 or f == -1 or f < i:
+        raise SystemExit("[ERRO] marcadores da projecao ausentes/invertidos em %s" % arquivo)
+    novo_txt = txt[: i + len(inicio)] + "\n" + novo + "\n" + txt[f:]
+    arquivo.write_text(novo_txt, encoding="utf-8")
+
+
+def tabela_status(vault: Path = VAULT_PADRAO) -> str:
+    """Tabela de agentes do STATUS, DERIVADA do frontmatter (FASE 1.1; mata a
+    duplicacao manual que o proprio STATUS reconhecia). Ordem genealogica (arvore);
+    criado_por nulo rende '— (nexus init)'."""
+    st = BrainState.carregar(vault)
+    linhas = [
+        "| Agente | NC/Geração | Criado por | Linhagem | Estado |",
+        "|--------|-----------|-----------|----------|--------|",
+    ]
+
+    def render(a: Agente):
+        criador = a.criado_por if a.criado_por else "— (nexus init)"
+        linhas.append("| [[Agentes/%s]] | NC-%s/G%s | %s | %s | %s |" % (
+            a.nome, a.nc, a.geracao, criador, a.linhagem, a.estado))
+        for filho in sorted(st.filhos(a.nome), key=lambda x: x.nome):
+            render(filho)
+
+    for raiz in sorted(st.raizes(), key=lambda x: (x.geracao or 0)):
+        render(raiz)
+    return "\n".join(linhas)
+
+
 def main():
     import sys
     try:
@@ -167,8 +215,13 @@ def main():
         pass
     if "--adr-index" in sys.argv[1:]:
         destino = VAULT_PADRAO / "Decisoes" / "INDEX.md"
-        destino.write_text(indice_adrs(), encoding="utf-8")
+        escrever_projecao(destino, indice_adrs())
         print("INDEX.md gerado em UTF-8: %s" % destino)
+        return
+    if "--status-table" in sys.argv[1:]:
+        destino = VAULT_PADRAO / "STATUS.md"
+        substituir_bloco(destino, MARCA_TABELA_INICIO, MARCA_TABELA_FIM, tabela_status())
+        print("Tabela de agentes regenerada no STATUS (derivada do frontmatter, UTF-8): %s" % destino)
         return
     st = BrainState.carregar()
     print("=" * 60)
