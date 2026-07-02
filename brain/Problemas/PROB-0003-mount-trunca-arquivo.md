@@ -59,3 +59,23 @@ sessão — a raiz é o **canal** (sync do mount), não a lógica do substrato.
    tem as seções mínimas / termina na "Cadeia de atualização") → ERRO. Teria pegado este caso.
 4. **FASE 0 (canal) sobe à prioridade máxima** — o gremlin escalou de CRLF → truncar `.md` →
    corromper `.git/index` → **perda de dados**. Relacionado: [[Problemas/PROB-0002-registries-divergentes]].
+
+## Manifestação nova (2026-07-01 — execução stale; verde falso)
+
+- O mount serviu `brain/_Scripts/verificar_integridade.py` **recém-editado pela
+  fonte-de-verdade** com o conteúdo novo **clipado no tamanho antigo** (stat no mount:
+  mtime/size da versão pré-edição; arquivo cortado no meio de um token). A versão clipada
+  era sintaticamente válida e **sem o bloco `main()`** → `python` saiu com **EXIT=0 e
+  nenhum relatório**: um **verde falso do próprio gate**.
+- Reescrita atômica completa + >60s de espera **não** convergiram o mount. Arquivos
+  **novos** (`.gitattributes`, cópias em `outputs/`) sincronizaram corretamente — o defeito
+  atinge **edição de arquivo existente** (metadata stale), não criação.
+- Contorno desta sessão: conteúdo replicado como **arquivo novo** fora da vault + testes em
+  **cópia** em `/tmp`; o verde vinculante roda no ambiente autoritativo.
+
+## Regra de prevenção (adição 2026-07-01)
+
+5. **Não executar nem validar arquivo recém-editado a partir do mount** sem conferir
+   completude contra a fonte-de-verdade (tamanho + fim do arquivo). Exit code sem o
+   relatório completo **não é verde**. O verde que gateia o commit é o do **ambiente
+   autoritativo** (Lei Zero). Arquivo novo sincroniza confiável; edição, não.

@@ -13,7 +13,16 @@ externas (OPUS/FABLE) e dos pareceres do AUDITOR:
      (derivadas da estrutura, nao hardcoded — FABLE A5).
   4. STATUS: frescor (atualizado_em == daily mais recente), datas validas.
   5. Daily de 'hoje' existe (com --hoje AAAA-MM-DD p/ contornar fuso — FABLE A6).
-  6. Git: deteccao de perda (delecao real no HEAD) restrita ao subtree da vault.
+  6. Git: deteccao de perda (delecao real no HEAD) restrita ao subtree da vault
+     (com --no-optional-locks: git de leitura nao pode criar index.lock — PROB-0004).
+  7. Encoding (FASE 0.2): todo .md e UTF-8; BOM 16-bit = ERRO (bug do PowerShell '>').
+  8. Core (PLANO-0001 3.1): core/ irmao da vault com estado/ciclo_vida/acao/__init__/
+     README nao-vazios; ERRO se faltar ou 0 bytes.
+  9. Prosa do STATUS (PLANO-0001 3.2): NC/G citados no STATUS == frontmatter do agente.
+ 10. Trindade (PLANO-0001 3.3): exatamente Fundador/Auditor/Construtor com trindade:true,
+     NC/G 5/1 - 4/2 - 4/3, nenhum arquivado/banido.
+ 11. Bloco de agente completo (PROB-0003 regra 3): todo Agentes/*.md (tipo: agente)
+     termina na secao 'Cadeia de atualizacao' — pega truncamento de corpo.
 
 Exit 1 se houver ERRO; 0 caso contrario. Roda no fechar-dia.
 Uso: python _Scripts/verificar_integridade.py [vault] [--hoje AAAA-MM-DD]
@@ -180,8 +189,10 @@ def check_git(vault):
             return
         root = top.stdout.strip()
         prefix = os.path.relpath(vault, root).replace(os.sep, "/")
-        out = subprocess.run(["git", "status", "--porcelain"], cwd=vault,
-                             capture_output=True, text=True, timeout=15)
+        # --no-optional-locks: verificador e LEITURA; sem ele o refresh do index
+        # cria index.lock e pode deixa-lo orfao sobre mount (PROB-0004).
+        out = subprocess.run(["git", "--no-optional-locks", "status", "--porcelain"],
+                             cwd=vault, capture_output=True, text=True, timeout=15)
     except Exception:
         avisos.append("git indisponivel — versionamento pulado")
         return
@@ -210,12 +221,12 @@ def _int(v, default=None):
         return default
 
 
-def check_agentes_linhagem(vault):
-    """Invariantes de genealogia (ADR-0003): cadeia, NC, linhagem, fan-out, herança."""
+def _agentes_frontmatter(vault):
+    """Carrega o frontmatter de todos os blocos de agente (fonte unica p/ os checks)."""
     ddir = os.path.join(vault, "Agentes")
-    if not os.path.isdir(ddir):
-        return
     agentes = {}
+    if not os.path.isdir(ddir):
+        return agentes
     for r, _, fs in os.walk(ddir):
         for f in fs:
             if not f.endswith(".md"):
@@ -223,6 +234,12 @@ def check_agentes_linhagem(vault):
             fm = frontmatter(ler(os.path.join(r, f)))
             if fm.get("tipo") == "agente":
                 agentes[f[:-3]] = fm
+    return agentes
+
+
+def check_agentes_linhagem(vault):
+    """Invariantes de genealogia (ADR-0003): cadeia, NC, linhagem, fan-out, herança."""
+    agentes = _agentes_frontmatter(vault)
     if not agentes:
         return
     problemas = []
@@ -270,6 +287,146 @@ def check_agentes_linhagem(vault):
         oks.append("Genealogia de agentes coerente (%d agentes, ADR-0003)" % len(agentes))
 
 
+def check_encoding(vault, arquivos):
+    """FASE 0.2 (PLANO_NEXUS_SEED): todo .md deve ser UTF-8; BOM 16-bit = ERRO.
+    Teria pego o INDEX corrompido pelo '>' do PowerShell (grava UTF-16)."""
+    ruins, boms = [], []
+    for p in arquivos:
+        rel = os.path.relpath(p, vault)
+        with open(p, "rb") as f:
+            raw = f.read()
+        if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+            ruins.append("%s (BOM UTF-16)" % rel)
+            continue
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError:
+            ruins.append("%s (nao decodifica como UTF-8)" % rel)
+            continue
+        if raw[:3] == b"\xef\xbb\xbf":
+            boms.append(rel)
+    if ruins:
+        erros.append("Encoding violado — .md deve ser UTF-8 sem BOM 16-bit (FASE 0.2):\n      "
+                     + "\n      ".join(sorted(ruins)))
+    else:
+        oks.append("Todos os .md sao UTF-8 (sem BOM 16-bit)")
+    if boms:
+        avisos.append("BOM UTF-8 (quebra o parser de frontmatter): " + ", ".join(sorted(boms)))
+
+
+def check_core(vault):
+    """PLANO-0001 3.1: o core/ irmao da vault deve conter estado/ciclo_vida/acao/
+    __init__/README nao-vazios. A regressao 'acao.py com 0 bytes' era invisivel
+    porque o verificador so auditava brain/."""
+    core_dir = os.path.join(os.path.dirname(os.path.abspath(vault)), "core")
+    if not os.path.isdir(core_dir):
+        erros.append("check_core: core/ nao encontrado ao lado da vault (%s)" % core_dir)
+        return
+    problemas = []
+    for f in ("estado.py", "ciclo_vida.py", "acao.py", "__init__.py", "README.md"):
+        p = os.path.join(core_dir, f)
+        if not os.path.isfile(p):
+            problemas.append("core/%s ausente" % f)
+        elif os.path.getsize(p) == 0:
+            problemas.append("core/%s com 0 bytes" % f)
+    if problemas:
+        erros.append("Integridade do core/ (PLANO-0001 3.1):\n      " + "\n      ".join(problemas))
+    else:
+        oks.append("core/ integro (estado/ciclo_vida/acao/__init__/README nao-vazios)")
+
+
+NC_G_TOKEN = re.compile(r"NC-(\d+)\s*/\s*G(\d+)")
+
+
+def check_status_prosa(vault):
+    """PLANO-0001 3.2: todo NC-x/Gy citado no STATUS (prosa/tabela) deve bater com o
+    frontmatter do agente citado na mesma linha (pareia com o nome mais proximo a
+    esquerda do token; token sem agente na linha fica fora de escopo)."""
+    p = os.path.join(vault, "STATUS.md")
+    agentes = _agentes_frontmatter(vault)
+    if not os.path.isfile(p) or not agentes:
+        return
+    padrao_nomes = re.compile(r"\b(%s)\b" % "|".join(map(re.escape, sorted(agentes))))
+    problemas = []
+    for ln, linha in enumerate(ler(p).splitlines(), 1):
+        toks = list(NC_G_TOKEN.finditer(linha))
+        if not toks:
+            continue
+        nomes_pos = [(m.start(), m.group(1)) for m in padrao_nomes.finditer(linha)]
+        for t in toks:
+            cands = [(pos, nome) for pos, nome in nomes_pos if pos < t.start()]
+            if not cands:
+                continue
+            nome = max(cands)[1]
+            fm = agentes[nome]
+            if str(_int(fm.get("nc"))) != t.group(1) or str(_int(fm.get("geracao"))) != t.group(2):
+                problemas.append("linha %d: %s citado como NC-%s/G%s; frontmatter diz NC-%s/G%s"
+                                 % (ln, nome, t.group(1), t.group(2), fm.get("nc"), fm.get("geracao")))
+    if problemas:
+        erros.append("Prosa do STATUS x frontmatter (PLANO-0001 3.2):\n      " + "\n      ".join(problemas))
+    else:
+        oks.append("Prosa do STATUS coerente com o frontmatter (NC/G)")
+
+
+TRINDADE_ESPERADA = {"Fundador": (5, 1), "Auditor": (4, 2), "Construtor": (4, 3)}
+
+
+def check_trindade(vault):
+    """PLANO-0001 3.3: exatamente Fundador/Auditor/Construtor com trindade:true,
+    NC/G 5/1 - 4/2 - 4/3, nenhum arquivado/banido (a Trindade nunca arquiva)."""
+    agentes = _agentes_frontmatter(vault)
+    if not agentes:
+        return
+    problemas = []
+    com_flag = {n for n, fm in agentes.items()
+                if str(fm.get("trindade", "")).strip().lower() == "true"}
+    for nome, (nc, g) in sorted(TRINDADE_ESPERADA.items()):
+        fm = agentes.get(nome)
+        if fm is None:
+            problemas.append("%s ausente da rede" % nome)
+            continue
+        if nome not in com_flag:
+            problemas.append("%s sem trindade:true" % nome)
+        if _int(fm.get("nc")) != nc or _int(fm.get("geracao")) != g:
+            problemas.append("%s: NC-%s/G%s != esperado NC-%d/G%d"
+                             % (nome, fm.get("nc"), fm.get("geracao"), nc, g))
+        est = fm.get("estado", "").strip()
+        if est.startswith("arquivado") or est == "banido":
+            problemas.append("%s em estado proibido para a Trindade: %s" % (nome, est))
+    for nome in sorted(com_flag - set(TRINDADE_ESPERADA)):
+        problemas.append("%s com trindade:true indevido (Trindade = Fundador/Auditor/Construtor)" % nome)
+    if problemas:
+        erros.append("Saude da Trindade (PLANO-0001 3.3):\n      " + "\n      ".join(problemas))
+    else:
+        oks.append("Trindade integra (trindade:true, NC/G 5/1-4/2-4/3)")
+
+
+def check_bloco_agente(vault):
+    """PROB-0003 regra 3: bloco de agente completo — a ultima secao '##' de todo
+    Agentes/*.md (tipo: agente) e a 'Cadeia de atualizacao'. Pega truncamento de
+    corpo, que passava verde (frontmatter/nomes/links intactos)."""
+    ddir = os.path.join(vault, "Agentes")
+    if not os.path.isdir(ddir):
+        return
+    problemas = []
+    for r, _, fs in os.walk(ddir):
+        for f in fs:
+            if not f.endswith(".md"):
+                continue
+            p = os.path.join(r, f)
+            txt = ler(p)
+            if frontmatter(txt).get("tipo") != "agente":
+                continue
+            headers = [l for l in txt.splitlines() if l.startswith("## ")]
+            if not headers or "Cadeia de atualiza" not in headers[-1]:
+                problemas.append("%s: nao termina na secao 'Cadeia de atualizacao' (truncado? PROB-0003)"
+                                 % os.path.relpath(p, vault))
+    if problemas:
+        erros.append("Bloco de agente incompleto (PROB-0003 regra 3):\n      " + "\n      ".join(problemas))
+    else:
+        oks.append("Blocos de agente completos (terminam na Cadeia de atualizacao)")
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     hoje = date.today()
@@ -281,12 +438,17 @@ def main():
 
     nomes, arquivos = todas_notas(vault)
     check_nomes(vault, arquivos)
+    check_encoding(vault, arquivos)
     check_frontmatter(vault, arquivos)
     check_links(vault, nomes)
     check_agentes_linhagem(vault)
+    check_trindade(vault)
+    check_bloco_agente(vault)
     check_status(vault)
+    check_status_prosa(vault)
     check_daily(vault, hoje)
     check_git(vault)
+    check_core(vault)
 
     print("=" * 60)
     print("VERIFICADOR — BRAIN-NEXUS V3 — %s" % hoje.isoformat())

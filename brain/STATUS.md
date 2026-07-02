@@ -1,7 +1,7 @@
 ---
 tipo: status
-atualizado_em: 2026-06-19
-atualizado_por: jurista-agent
+atualizado_em: 2026-07-01
+atualizado_por: auditor-agent
 tags: [status, panorama]
 ---
 
@@ -13,7 +13,21 @@ tags: [status, panorama]
 
 ## 🗓️ Último dia registrado
 
-- **Data:** 2026-06-19
+- **Data:** 2026-07-01
+- **Daily:** [[Diario/2026-07/2026-07-01]]
+- **Resumo:** **FASE 0 do PLANO_NEXUS_SEED concluída** (aceite do renormalize + commits
+  pendentes à Lei Zero): `.gitattributes` (canal) e verificador endurecido —
+  `check_encoding`, `check_core`, `check_status_prosa`, `check_trindade`,
+  `check_bloco_agente` (PROB-0003 regra 3) e `check_git --no-optional-locks`; **6/6
+  testes negativos** provados em cópia isolada, tronco verde com 12 checks.
+  [[Problemas/PROB-0004-index-lock-orfao-git-sandbox]] aberto e **resolvido** (fix por
+  construção). [[Problemas/PROB-0003-mount-trunca-arquivo]] com manifestação nova (mount
+  clipa edição no tamanho antigo → verde falso do gate) e regra de prevenção 5. Regra
+  Zero: substrato íntegro; expectativa hardcoded do BOOT_EXECUTOR_SEED corrigida
+  (derivada do STATUS, aprovação da Lei Zero em sessão).
+
+## 🗓️ Dia anterior (2026-06-19)
+
 - **Daily:** [[Diario/2026-06/2026-06-19]]
 - **Resumo:** Boot do **[[Agentes/Jurista]]** (NC-3/G4, Auditoria) e início da auditoria de PI.
   Regra Zero verde (`core.estado`: 7 agentes, `ativo=2` — Auditor+Jurista). Entregue à Lei Zero
@@ -22,20 +36,8 @@ tags: [status, panorama]
   têm proveniência no PARECER de linhagem (V2) e **não estão no `core/` da V3** — o defensável
   *neste* substrato é a validação simbólica de invariantes (`ciclo_vida`) e o registry de fonte
   única derivado; recomendado PROB. Conceito amplo segue marcado como o pedaço **menos** defensável
-  (`doc/NEXUS_THESIS_v1.md` §4). Dia 2026-06-15 abaixo, preservado.
-
-## 🗓️ Dia anterior (2026-06-15)
-
-- **Daily:** [[Diario/2026-06/2026-06-15]]
-- **Resumo:** Início oficial da **V3 BRAIN-native**, desacoplada da V2
-  ([[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]]). Boot da 1ª instância confirmou o
-  substrato (Regra Zero): 6 agentes, core roda, verde. Tronco de 6 ratificado; Grok/H2
-  deferidos p/ FASE 6; FASE 0 do PLANO-0001 reconciliada. Criada a camada de doutrina
-  ([[DOUTRINA]]) e registradas as decisões de NC ([[Decisoes/ADR-0007-significado-e-mutabilidade-do-nc]])
-  e de memória em camadas ([[Decisoes/ADR-0008-memoria-em-camadas-projecoes-derivadas]]),
-  destiladas de uma sessão filosófica externa. Criado o agente [[Agentes/Jurista]] (NC-3/G4,
-  Auditoria) — especialista de estratégia de PI, **ativado** para auditar a patenteabilidade
-  dos mecanismos (mecanismos específicos, não o conceito amplo).
+  (`doc/NEXUS_THESIS_v1.md` §4). Dia 2026-06-15 no daily [[Diario/2026-06/2026-06-15]] e
+  no git (dois dias por snapshot; o resto é histórico derivável).
 
 ## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
 
@@ -75,8 +77,9 @@ tags: [status, panorama]
 
 ## 🚀 Próximo passo
 
-- **V3 oficial**: tronco BRAIN-native de 6 agentes, desacoplada da V2 — [[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]].
-- **FASE 1.1** (PLANO-0001): derivar a tabela de agentes acima dos frontmatter em `core/estado.py` (`--status-table`); parar de manter à mão.
-- **FASE 3** (pontos cegos): `check_core()` + prosa do STATUS — hoje o verde **não** audita `core/`.
+- **FASE 1.1** (PLANO_NEXUS_SEED / PLANO-0001): derivar a tabela de agentes acima dos
+  frontmatter em `core/estado.py` (`--status-table`); parar de manter à mão.
+- **FASE 2** (PLANO_NEXUS_SEED): ADRs de fundamento — protocolo de gênese da Trindade,
+  herança cognitiva derivada, governança por latência em cascata.
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.

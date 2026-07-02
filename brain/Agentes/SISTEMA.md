@@ -51,6 +51,16 @@ O agente **prepara e confere**; o commit é executado pelo humano (Lei Zero) no
 ambiente autoritativo. **Nunca commitar de mount/sandbox com visão divergente.**
 Mensagem: `evento: <tipo> — AAAA-MM-DD: <resumo>`.
 
+- Git do sandbox é **só leitura** e sempre com `--no-optional-locks` — sem isso, o
+  refresh do index cria `index.lock` e pode deixá-lo órfão sobre o mount, bloqueando o
+  git da Lei Zero ([[Problemas/PROB-0004-index-lock-orfao-git-sandbox]]). Operações de
+  index (add/restore/renormalize/commit) só no ambiente autoritativo.
+- Arquivo **recém-editado não se executa nem se valida a partir do mount** sem conferir
+  completude contra a fonte-de-verdade — o mount pode servir o conteúdo novo clipado no
+  tamanho antigo, produzindo **verde falso**
+  ([[Problemas/PROB-0003-mount-trunca-arquivo]], regra 5). O verde que gateia o commit
+  é o do **ambiente autoritativo**.
+
 ## 7. Esquecimento (requisito, não opcional)
 
 Memória sem poda é acúmulo. `_Scripts/decair_contexto.py` varre o acervo e propõe
