@@ -1,7 +1,7 @@
 ---
 tipo: status
-atualizado_em: 2026-06-15
-atualizado_por: auditor-agent
+atualizado_em: 2026-06-19
+atualizado_por: jurista-agent
 tags: [status, panorama]
 ---
 
@@ -13,7 +13,19 @@ tags: [status, panorama]
 
 ## 🗓️ Último dia registrado
 
-- **Data:** 2026-06-15
+- **Data:** 2026-06-19
+- **Daily:** [[Diario/2026-06/2026-06-19]]
+- **Resumo:** Boot do **[[Agentes/Jurista]]** (NC-3/G4, Auditoria) e início da auditoria de PI.
+  Regra Zero verde (`core.estado`: 7 agentes, `ativo=2` — Auditor+Jurista). Entregue à Lei Zero
+  o **mapa inicial dos mecanismos candidatos** (mecanismos, não conceitos) com defensibilidade
+  preliminar e priorização de prior art. **Achado:** os mecanismos nomeados no bloco do Jurista
+  têm proveniência no PARECER de linhagem (V2) e **não estão no `core/` da V3** — o defensável
+  *neste* substrato é a validação simbólica de invariantes (`ciclo_vida`) e o registry de fonte
+  única derivado; recomendado PROB. Conceito amplo segue marcado como o pedaço **menos** defensável
+  (`doc/NEXUS_THESIS_v1.md` §4). Dia 2026-06-15 abaixo, preservado.
+
+## 🗓️ Dia anterior (2026-06-15)
+
 - **Daily:** [[Diario/2026-06/2026-06-15]]
 - **Resumo:** Início oficial da **V3 BRAIN-native**, desacoplada da V2
   ([[Decisoes/ADR-0006-v3-brain-native-desacoplada-v2]]). Boot da 1ª instância confirmou o
