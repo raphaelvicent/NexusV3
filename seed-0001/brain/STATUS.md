@@ -40,6 +40,7 @@ descendente.
 | [[Agentes/Fundador]] | NC-5/G1 | — (nexus init) | fundacao | latente |
 | [[Agentes/Auditor]] | NC-4/G2 | Fundador | auditoria | ativo |
 | [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | latente |
+| [[Agentes/Observador]] | NC-3/G4 | Auditor | auditoria | latente |
 <!-- TABELA-AGENTES:DERIVADA:FIM -->
 
 > Tabela **DERIVADA** do frontmatter (fonte única) — **não editar à mão**; regenerar:
