@@ -50,7 +50,8 @@ def _escrever_estado(path: Path, novo: str) -> None:
     novo_txt, n = re.subn(r"(?m)^estado:\s*.*$", "estado: %s" % novo, txt, count=1)
     if n == 0:
         raise ValueError("campo 'estado:' nao encontrado no frontmatter de %s" % path)
-    path.write_text(novo_txt, encoding="utf-8")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(novo_txt)
 
 
 def _autorizacao_valida(state: BrainState, autorizado_por: Optional[str]) -> Optional[str]:

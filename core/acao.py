@@ -55,7 +55,8 @@ def garantir_daily(hoje: date, vault: Path) -> Path:
                .replace("{{date:DD/MM/YYYY}}", hoje.strftime("%d/%m/%Y"))
                .replace("{{date:dddd}}", _DIAS[hoje.weekday()]))
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(txt, encoding="utf-8")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(txt)
     return p
 
 
@@ -77,7 +78,8 @@ def registrar_acao(agente: str, descricao: str, hoje: Optional[date] = None,
         txt = txt.replace(SECAO, SECAO + "\n" + linha, 1)
     else:
         txt = txt.rstrip() + "\n\n" + SECAO + "\n" + linha + "\n"
-    p.write_text(txt, encoding="utf-8")
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(txt)
     return p, None
 
 

@@ -119,7 +119,7 @@ def gerar_bundle(vault, agentes, nome):
     linhas.append("")
     destino = os.path.join(vault, bundle_rel(nome))
     os.makedirs(os.path.dirname(destino), exist_ok=True)
-    with open(destino, "w", encoding="utf-8") as f:
+    with open(destino, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(linhas))
     return destino
 
@@ -211,7 +211,7 @@ tags: [agente]
            bundle=bundle_rel(slug).replace(os.sep, "/")[:-3],
            hoje=date.today().isoformat())
 
-    with open(destino, "w", encoding="utf-8") as f:
+    with open(destino, "w", encoding="utf-8", newline="\n") as f:
         f.write(conteudo)
     agentes[slug] = frontmatter(conteudo)
     bpath = gerar_bundle(a.vault, agentes, slug)

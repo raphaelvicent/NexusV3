@@ -168,8 +168,11 @@ MARCA_TABELA_FIM = "<!-- TABELA-AGENTES:DERIVADA:FIM -->"
 
 
 def escrever_projecao(destino: Path, conteudo: str) -> None:
-    """Projecao-ARQUIVO: o arquivo inteiro e derivado (ex.: Decisoes/INDEX.md)."""
-    Path(destino).write_text(conteudo, encoding="utf-8")
+    """Projecao-ARQUIVO: o arquivo inteiro e derivado (ex.: Decisoes/INDEX.md).
+    newline='\\n': grava LF mesmo no Windows (sem isso, o python grava CRLF e o
+    arquivo fica 'M' de stat ate o proximo git add — ruido de canal)."""
+    with open(destino, "w", encoding="utf-8", newline="\n") as f:
+        f.write(conteudo)
 
 
 def substituir_bloco(arquivo: Path, inicio: str, fim: str, novo: str) -> None:
@@ -182,7 +185,8 @@ def substituir_bloco(arquivo: Path, inicio: str, fim: str, novo: str) -> None:
     if i == -1 or f == -1 or f < i:
         raise SystemExit("[ERRO] marcadores da projecao ausentes/invertidos em %s" % arquivo)
     novo_txt = txt[: i + len(inicio)] + "\n" + novo + "\n" + txt[f:]
-    arquivo.write_text(novo_txt, encoding="utf-8")
+    with open(arquivo, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(novo_txt)
 
 
 def tabela_status(vault: Path = VAULT_PADRAO) -> str:
