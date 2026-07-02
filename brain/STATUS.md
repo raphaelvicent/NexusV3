@@ -93,9 +93,12 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 ## 🚀 Próximo passo
 
 - **FASE 4.2 — restante** (gênese executada pelo Fundador em 2026-07-02 e **auditada:
-  aprovada**; commit da Lei Zero): o Auditor da semente cria o **Observador** (NC-3/G4,
-  linhagem auditoria, via `registrar_agente.py` da semente, comando preparado pelo
-  executor e executado pela Lei Zero); rede pronta para a prova.
+  aprovada**): o Auditor da semente cria o **Observador** — novo agente da *semente*,
+  NC-3, geração 4, linhagem auditoria, via `registrar_agente.py` da própria semente
+  (comando preparado pelo executor, executado pela Lei Zero); rede pronta para a prova.
+  *(Nota de forma: token "NC-x/Gy" em prosa do STATUS só para agentes DESTE tronco — o
+  `check_status_prosa` pareia com o nome conhecido mais próximo e acusaria falso
+  positivo para agentes de outra instância.)*
 - **FASE 4.3**: a prova sob escalonamento humano (Observador avalia → Auditor ativa →
   desativa → cascata); ancestral observa read-only; a daily da semente documenta a
   **primeira colisão** — é ela que escolhe o próximo tijolo (não antecipar H2).
