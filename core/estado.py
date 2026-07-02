@@ -217,19 +217,35 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    if "--adr-index" in sys.argv[1:]:
+    argv = sys.argv[1:]
+    vault = VAULT_PADRAO
+    if "--vault" in argv:
+        # Observacao READ-ONLY de outra instancia (FASE 4: a ancestral observa a
+        # semente sem interferir). Por construcao, --vault nao combina com flags de
+        # projecao (que escrevem): projecao de uma vault se regenera com o core
+        # irmao DELA, nunca daqui.
+        i = argv.index("--vault")
+        vault = Path(argv[i + 1]).resolve()
+        if "--adr-index" in argv or "--status-table" in argv:
+            print("[ERRO] --vault e observacao read-only; projecoes se regeneram "
+                  "com o core da propria instancia (ADR-0009: zero interferencia)")
+            sys.exit(1)
+    if "--adr-index" in argv:
         destino = VAULT_PADRAO / "Decisoes" / "INDEX.md"
         escrever_projecao(destino, indice_adrs())
         print("INDEX.md gerado em UTF-8: %s" % destino)
         return
-    if "--status-table" in sys.argv[1:]:
+    if "--status-table" in argv:
         destino = VAULT_PADRAO / "STATUS.md"
         substituir_bloco(destino, MARCA_TABELA_INICIO, MARCA_TABELA_FIM, tabela_status())
         print("Tabela de agentes regenerada no STATUS (derivada do frontmatter, UTF-8): %s" % destino)
         return
-    st = BrainState.carregar()
+    st = BrainState.carregar(vault)
     print("=" * 60)
-    print("C(n) — estado da rede NEXUS V3 (lido do BRAIN)")
+    if vault == VAULT_PADRAO:
+        print("C(n) — estado da rede NEXUS V3 (lido do BRAIN)")
+    else:
+        print("C(n) — observacao read-only da vault: %s" % vault)
     print("=" * 60)
     print("Agentes (registry = Agentes/, fonte unica): %d" % len(st.agentes))
     print("\nCadeia hereditaria:")

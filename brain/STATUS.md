@@ -36,6 +36,12 @@ tags: [status, panorama]
   anti-truncamento do PROB-0003; `check_cascata()`); **emenda de precisão na ADR-0011**
   (escopo até o primeiro ancestral-Trindade); **10 provas no rig** (mecanismo + teste
   negativo por mecanismo); tronco grandfathered, verde com 14 checks. Sem H2.
+  **FASE 4.1 concluída na mesma data** (commit pendente): layout isolado da
+  **`seed-0001/`** — `brain/` pré-gênese (STATUS próprio, `_Scripts`/`_Templates`
+  próprios) + `core/` irmão (cópia fina); `--vault` no `core.estado` canônico =
+  observação **read-only** (recusa projeções por construção); **5 provas de
+  isolamento** (canônico cego e inalterado; semente com verde e core próprios).
+  4.2 pausada: gênese é ato do Fundador (Bloco II, invocação da Lei Zero).
 
 ## 🗓️ Dia anterior (2026-07-01)
 
@@ -86,11 +92,14 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 
 ## 🚀 Próximo passo
 
-- **FASE 4** (PLANO_NEXUS_SEED): a instância-semente — 4.1 layout isolado
-  `seed-0001/{brain,core}` (pasta-irmã, sem wikilink à ancestral, sem repo aninhado);
-  4.2 gênese mínima com o **Fundador invocado pela Lei Zero** (Bloco II; DNA já decidido:
-  construir-se como a V3.1); 4.3 a prova — Observador avalia, Auditor ativa e desativa o
-  Construtor (cascata), ancestral observa read-only. Gate 4: verde na semente, zero
-  interferência no tronco.
+- **FASE 4.2** (PLANO_NEXUS_SEED): gênese mínima da semente — **Lei Zero invoca o
+  Fundador** (Bloco II do `doc/BOOT_EXECUTOR_SEED.md`, instância separada, com acesso à
+  pasta da V3): DNA em `seed-0001/brain/` (propósito decidido: construir-se como a
+  V3.1), Fundador + Auditor semeados, Observador criado pelo Auditor, Construtor
+  semeado **latente**. Aceite: `python -m core.estado --vault seed-0001/brain` lista a
+  rede; verde próprio da semente.
+- **FASE 4.3**: a prova sob escalonamento humano (Observador avalia → Auditor ativa →
+  desativa → cascata); ancestral observa read-only; a daily da semente documenta a
+  **primeira colisão** — é ela que escolhe o próximo tijolo (não antecipar H2).
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.
 - [[Agentes/Jurista]] **ativo**: auditando a estratégia de PI (mecanismos específicos, não o conceito amplo — `NEXUS_THESIS_v1` §4); volta a latente ao concluir.
