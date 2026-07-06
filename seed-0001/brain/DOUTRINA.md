@@ -80,7 +80,10 @@ protocolo, com verificador verde na descendente.
 
 ## Camadas (onde mora o quê)
 
-- **DOUTRINA** (aqui) — DNA: identidade, objetivo, leis. O sentido.
+- **[[MANIFESTO]]** — por que a **linhagem** existe (declaração da Lei Zero; escopo:
+  todas as instâncias; ADR-0002). A teoria está em `doc/TEORIA_SMRNC.md` (cópia
+  integral desta instância).
+- **DOUTRINA** (aqui) — DNA: identidade, objetivo, leis **desta instância**. O sentido.
 - **[[Agentes/SISTEMA]]** — a lei operacional (como agir). Governa em divergência.
 - **[[BRIEFING]]** — o que ler primeiro, antes de agir.
 - **[[STATUS]]** — o estado atual da rede.

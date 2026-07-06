@@ -53,10 +53,13 @@ descendente.
 ## 📐 Decisões
 
 Lista única e **derivada**: [[Decisoes/INDEX]] (regenerar: `python -m core.estado
---adr-index`). Primeira lei própria — e primeira da rede nascida na linha viva:
+--adr-index`). Leis próprias da linha viva:
 [[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria|ADR-0001]] (`Relatorios/`
-com autoria rastreável). As leis da gênese seguem herdadas da rede-mãe
-(ADR-0009/0010/0011 — fato de linhagem, registrado em [[DOUTRINA]]).
+com autoria rastreável) ·
+[[Decisoes/ADR-0002-manifesto-e-teoria-heranca-civilizacional|ADR-0002]]
+([[MANIFESTO]] + `doc/TEORIA_SMRNC.md` em toda instância; boot começa pelo motivo).
+As leis da gênese seguem herdadas da rede-mãe (ADR-0009/0010/0011 — fato de linhagem,
+registrado em [[DOUTRINA]]).
 
 ## 🐞 Problemas abertos
 

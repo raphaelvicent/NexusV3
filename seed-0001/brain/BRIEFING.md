@@ -19,11 +19,15 @@ de `A(n)`. Markdown é a linguagem, git é o histórico, o modelo é o runtime.
 
 ## Sequência de leitura obrigatória
 
-1. **[[DOUTRINA]]** — o DNA: identidade, objetivo primordial, leis herdadas.
-2. **[[STATUS]]** — estado atual da rede (memória de trabalho).
-3. **[[Agentes/SISTEMA]]** — as regras operacionais (a lei única).
-4. **Daily de hoje** em `Diario/AAAA-MM/AAAA-MM-DD.md` (criar se não existir; a
+1. **[[MANIFESTO]]** — por que a linhagem existe (declaração da Lei Zero; ADR-0002).
+2. **[[DOUTRINA]]** — o DNA: identidade, objetivo primordial, leis herdadas.
+3. **[[STATUS]]** — estado atual da rede (memória de trabalho).
+4. **[[Agentes/SISTEMA]]** — as regras operacionais (a lei única).
+5. **Daily de hoje** em `Diario/AAAA-MM/AAAA-MM-DD.md` (criar se não existir; a
    subpasta do mês é obrigatória).
+
+> A teoria que esta instância materializa está gravada em `doc/TEORIA_SMRNC.md`
+> (cópia integral da linhagem — ADR-0002); consulte-a ao trabalhar as oito propriedades.
 
 ## Como agir
 

@@ -17,6 +17,7 @@ tags: [heranca, derivado]
 
 ## Camadas canonicas (profundidade por NC — ADR-0007)
 
+- [[MANIFESTO]]
 - [[DOUTRINA]]
 - [[Agentes/SISTEMA]]
 - [[BRIEFING]]

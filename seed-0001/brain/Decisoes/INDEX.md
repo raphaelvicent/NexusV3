@@ -12,5 +12,6 @@ tags: [indice, decisoes, derivado]
 | ID | Decisão | Status | Data |
 |----|---------|--------|------|
 | [[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria\|ADR-0001]] | Relatorios/ como pasta operacional padrao — saidas derivadas com autoria rastreavel | aceita | 2026-07-06 |
+| [[Decisoes/ADR-0002-manifesto-e-teoria-heranca-civilizacional\|ADR-0002]] | Manifesto e Teoria SMRNC como heranca civilizacional de toda instancia | aceita | 2026-07-06 |
 
-_1 decisões registradas._
+_2 decisões registradas._
