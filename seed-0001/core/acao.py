@@ -5,7 +5,10 @@ core.acao — Ritual de A(n): registra a acao no Diario e roda o verificador.
 
 Fecha o loop SMRNC C(n) -> A(n) -> C(n+1):
   - A(n) e uma acao de um agente EM OPERACAO (ativo) que muda a vault.
-  - registrar_acao(): grava a acao no Diario/ de hoje (cria a daily se faltar).
+  - registrar_acao(): grava a acao no Diario/ de hoje (cria a daily se faltar) e
+    espelha linha datada no 'Historico' do bloco do agente autor (P8 — ADR-0003
+    desta instancia: identidade-por-pratica sedimenta sozinha), com a guarda
+    anti-truncamento do PROB-0003: bloco suspeito -> espelho aborta sem escrever.
   - verificar(): roda o verificador de integridade (gate, exit 1).
   - o commit NAO e executado aqui: e da Lei Zero, no ambiente autoritativo (SISTEMA §6).
     Devolvemos a mensagem de commit sugerida.
@@ -24,9 +27,11 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Optional, Tuple
 
-from .estado import BrainState, VAULT_PADRAO
+from .estado import Agente, BrainState, VAULT_PADRAO
 
 SECAO = "## 📒 Registro de A(n)"
+SECAO_HISTORICO = "## Historico (pratica que sedimenta identidade)"
+SECAO_FINAL_BLOCO = "Cadeia de atualiza"  # guarda anti-truncamento (PROB-0003; como em ciclo_vida)
 _DIAS = ["segunda-feira", "terca-feira", "quarta-feira", "quinta-feira",
          "sexta-feira", "sabado", "domingo"]
 
@@ -60,6 +65,26 @@ def garantir_daily(hoje: date, vault: Path) -> Path:
     return p
 
 
+def espelhar_historico(a: Agente, descricao: str, hoje: date) -> Optional[str]:
+    """P8 (ADR-0003): espelha a A(n) como linha datada no 'Historico' do bloco do
+    agente autor. Reusa a guarda anti-truncamento de ciclo_vida._escrever_estado
+    (PROB-0003 regra 2): conteudo lido sem a secao final -> aborta sem escrever
+    (o read-modify-write persistiria a perda). Devolve erro, ou None se espelhou."""
+    txt = a.path.read_text(encoding="utf-8")
+    if SECAO_FINAL_BLOCO not in txt:
+        return ("conteudo lido de %s nao termina na secao 'Cadeia de atualizacao' — "
+                "leitura truncada? (PROB-0003) Nada foi escrito no bloco." % a.path)
+    if SECAO_HISTORICO not in txt:
+        return "secao %r ausente no bloco de %s — nada foi escrito." % (SECAO_HISTORICO, a.nome)
+    linha = "- %s — %s" % (hoje.isoformat(), descricao)
+    i = txt.index(SECAO_HISTORICO) + len(SECAO_HISTORICO)
+    prox = txt.find("\n## ", i)  # proxima secao ('Cadeia de atualizacao'): espelho entra antes dela
+    corpo, resto = (txt[:prox], txt[prox:]) if prox != -1 else (txt, "")
+    with open(a.path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(corpo.rstrip() + "\n" + linha + "\n" + resto)
+    return None
+
+
 def registrar_acao(agente: str, descricao: str, hoje: Optional[date] = None,
                    vault: Path = VAULT_PADRAO) -> Tuple[Optional[Path], Optional[str]]:
     hoje = hoje or date.today()
@@ -80,6 +105,10 @@ def registrar_acao(agente: str, descricao: str, hoje: Optional[date] = None,
         txt = txt.rstrip() + "\n\n" + SECAO + "\n" + linha + "\n"
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(txt)
+    err = espelhar_historico(a, descricao, hoje)
+    if err:
+        return None, ("A(n) esta na daily (%s), mas o espelho no Historico do bloco "
+                      "do agente ABORTOU: %s" % (p.relative_to(vault), err))
     return p, None
 
 

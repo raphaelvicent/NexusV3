@@ -1,7 +1,7 @@
 ---
 tipo: status
 atualizado_em: 2026-07-06
-atualizado_por: Auditor (linha viva)
+atualizado_por: Construtor (linha viva)
 tags: [status, panorama, seed]
 ---
 
@@ -32,12 +32,18 @@ tags: [status, panorama, seed]
   frontmatter a cada verificação; divergência = ERRO). A colisão de 2026-07-02 não
   pode mais se repetir em silêncio. **Diretiva da Lei Zero:** esta instância é a
   linha viva — as atualizações da rede passam a nascer aqui (futura V3.1).
-- **Próximo:** aval dado (2026-07-06) — o plano é a
-  [[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades|ADR-0003]], inteiro no
-  substrato. **Primeiro tijolo: P8** (sedimentação automática de histórico no
-  `core.acao`, com espelhos de linhagem ao assentar); depois P6, depois P7 — um
-  tijolo por sessão, verde antes do commit, rumo à maturidade ([[DOUTRINA]]):
-  gestar uma `seed-0002`.
+- **Tijolo P8 assentado** (2026-07-06, Construtor — primeiro da
+  [[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades|ADR-0003]]): emenda
+  mínima ao `core/acao.py` — toda A(n) espelha linha datada no 'Historico' do bloco
+  do agente autor (identidade-por-prática sedimenta sozinha; guarda anti-truncamento
+  do PROB-0003 da rede-mãe reusada; LF explícito). Provas P-1 (positiva) e P-2
+  (negativa) em cópia temporária; P-3 dogfooding na vault real — A(n) e detalhes na
+  daily [[Diario/2026-07/2026-07-06]]. **Pendência de linhagem:** espelhar a emenda
+  na rede-mãe e na instância agro (ferramental compartilhado; ato da Lei Zero).
+- **Próximo: tijolo P6** ([[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades|ADR-0003]]):
+  `core/mensagem.py` mínimo com validação simbólica de canal (nunca virar
+  barramento); depois P7 — um tijolo por sessão, verde antes do commit, rumo à
+  maturidade ([[DOUTRINA]]): gestar uma `seed-0002`.
 
 ## Propósito desta instância
 
