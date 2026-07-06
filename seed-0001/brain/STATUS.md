@@ -32,9 +32,12 @@ tags: [status, panorama, seed]
   frontmatter a cada verificação; divergência = ERRO). A colisão de 2026-07-02 não
   pode mais se repetir em silêncio. **Diretiva da Lei Zero:** esta instância é a
   linha viva — as atualizações da rede passam a nascer aqui (futura V3.1).
-- **Próximo:** aval da Lei Zero ao plano de construção (na aceitação, o plano vira
-  ADR própria com número); então o **primeiro tijolo** conforme o plano aprovado —
-  rumo à maturidade sob o DNA ([[DOUTRINA]]): gestar uma `seed-0002`.
+- **Próximo:** aval dado (2026-07-06) — o plano é a
+  [[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades|ADR-0003]], inteiro no
+  substrato. **Primeiro tijolo: P8** (sedimentação automática de histórico no
+  `core.acao`, com espelhos de linhagem ao assentar); depois P6, depois P7 — um
+  tijolo por sessão, verde antes do commit, rumo à maturidade ([[DOUTRINA]]):
+  gestar uma `seed-0002`.
 
 ## Propósito desta instância
 
@@ -64,7 +67,10 @@ Lista única e **derivada**: [[Decisoes/INDEX]] (regenerar: `python -m core.esta
 [[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria|ADR-0001]] (`Relatorios/`
 com autoria rastreável) ·
 [[Decisoes/ADR-0002-manifesto-e-teoria-heranca-civilizacional|ADR-0002]]
-([[MANIFESTO]] + `doc/TEORIA_SMRNC.md` em toda instância; boot começa pelo motivo).
+([[MANIFESTO]] + `doc/TEORIA_SMRNC.md` em toda instância; boot começa pelo motivo) ·
+[[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades|ADR-0003]] (**o plano de
+construção inteiro no substrato** — oito propriedades com evidência/lacuna/tijolo;
+ordem P8→P6→P7; executável em partes por qualquer sessão).
 As leis da gênese seguem herdadas da rede-mãe (ADR-0009/0010/0011 — fato de linhagem,
 registrado em [[DOUTRINA]]).
 

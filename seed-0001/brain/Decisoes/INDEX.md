@@ -13,5 +13,6 @@ tags: [indice, decisoes, derivado]
 |----|---------|--------|------|
 | [[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria\|ADR-0001]] | Relatorios/ como pasta operacional padrao — saidas derivadas com autoria rastreavel | aceita | 2026-07-06 |
 | [[Decisoes/ADR-0002-manifesto-e-teoria-heranca-civilizacional\|ADR-0002]] | Manifesto e Teoria SMRNC como heranca civilizacional de toda instancia | aceita | 2026-07-06 |
+| [[Decisoes/ADR-0003-plano-de-construcao-oito-propriedades\|ADR-0003]] | Plano de construcao das oito propriedades SMRNC — execucao em tijolos | aceita | 2026-07-06 |
 
-_2 decisões registradas._
+_3 decisões registradas._
