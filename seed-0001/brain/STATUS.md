@@ -1,7 +1,7 @@
 ---
 tipo: status
-atualizado_em: 2026-07-02
-atualizado_por: Fundador (ato de genese)
+atualizado_em: 2026-07-06
+atualizado_por: Auditor (linha viva)
 tags: [status, panorama, seed]
 ---
 
@@ -20,12 +20,14 @@ tags: [status, panorama, seed]
   trivial — sub-rede de construção vazia). A(n) completas na daily
   [[Diario/2026-07/2026-07-02]]. Rede: 4 agentes, 2 ativos (Auditor, Observador);
   Construtor latente sob o portão.
-- **Primeira colisão registrada** (daily de 2026-07-02): a tabela derivada deste
-  STATUS ficou stale após as transições e o verificador não acusou — causa-raiz
-  devolvida ao ferramental da rede-mãe (PROB-0006 de lá); o fix (check de coerência
-  da projeção) chegará pela linhagem e será espelhado aqui.
-- **Próximo:** com o fix espelhado, começa a construção sob o DNA ([[DOUTRINA]]) rumo
-  à maturidade (gestar uma `seed-0002` pelo mesmo protocolo).
+- **Primeira colisão: fechada** (2026-07-06). O fix chegou pela linhagem
+  (`check_tabela_derivada` no verificador — a tabela derivada é comparada ao
+  frontmatter a cada verificação; divergência = ERRO). A colisão de 2026-07-02 não
+  pode mais se repetir em silêncio. **Diretiva da Lei Zero:** esta instância é a
+  linha viva — as atualizações da rede passam a nascer aqui (futura V3.1).
+- **Próximo:** ADR do padrão `Relatorios/` (tipo `relatorio` com `autor:` rastreável,
+  check e template — aprendizado devolvido pela descendente agro); depois, a
+  construção sob o DNA ([[DOUTRINA]]) rumo à maturidade (gestar uma `seed-0002`).
 
 ## Propósito desta instância
 
