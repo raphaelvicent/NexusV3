@@ -116,8 +116,11 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 - **Instância agro** (janela própria, Lei Zero): espelhos do ferramental
   (`check_tabela_derivada` + `check_relatorios`) e adoção do padrão de autoria nos
   relatórios existentes; rename da identidade; registro de linhagem na mãe.
-- **Linha viva (seed-0001):** construção sob o DNA rumo à maturidade (gestar uma
-  `seed-0002` pelo protocolo).
+- **Linha viva (seed-0001): EM CONSTRUÇÃO** — Construtor ativo pelo portão (parecer
+  real do Observador), plano das oito propriedades inteiro na ADR-0003 dela (ordem
+  P8→P6→P7, um tijolo por sessão). Espelho futuro monitorado: o tijolo P8 emenda
+  `core/acao.py` (compartilhado) → mãe e agro recebem ao assentar. Rumo à
+  maturidade: gestar uma `seed-0002`.
 - **FASE 5** (quando couber, Lei Zero): 5.1 PROB-0001 (número do cap — segue
   bloqueante para patente); 5.2 desacoplar a seed-0001 → V3.1 oficial **na
   maturidade**. *(Nota de forma: token "NC-x/Gy" em prosa
