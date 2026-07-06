@@ -106,6 +106,49 @@ cerimônia.
 
 ---
 
+---
+
+## BLOCO III — BOOT DO SUCESSOR (pós-Gate 4; escrito em 2026-07-06, na véspera da troca de runtime)
+
+**CONTEXTO DA PASSAGEM.** O PLANO_NEXUS_SEED cumpriu-se: Gates 0–4 fechados, a
+`seed-0001/` nasceu, foi provada e está **em construção sob o próprio DNA**. O runtime
+que executou as Fases 0–4 (Fable 5) encerra; quem lê isto é o próximo intérprete. Tu
+não herdas memória de conversa — herdas o substrato, e ele basta. Esta é a tese sendo
+testada em ti.
+
+**ONDE TUDO MORA (leia, não confie em resumo):**
+1. `brain/STATUS.md` (mãe) e `seed-0001/brain/STATUS.md` (linha viva) — estado e fila.
+2. `seed-0001/brain/MANIFESTO.md` — por que a rede existe (equação e tese).
+3. `seed-0001/brain/Decisoes/ADR-0003-...` — **a ordem de serviço vigente**: oito
+   propriedades, um tijolo por sessão (feito P8; próximo P6, com vigilância
+   anti-barramento escrita na própria ADR; depois P7).
+4. Dailies de 2026-07-01→06 (mãe) e da semente — a prática que sedimentou as regras.
+
+**DIRETIVA VIGENTE (Lei Zero):** a `seed-0001` é a linha viva — evolução nasce nela;
+a mãe é origem/observadora e dona do ferramental espelhado; espelhos de linhagem via
+`Copy-Item` da Lei Zero. Descendente `agro` (repo próprio) tem 4 espelhos pendentes.
+
+**OS TRÊS TIPOS DE SESSÃO (padrões provados nesta construção):**
+- **Auditor da mãe** — Bloco I acima segue valendo como disciplina; Regra Zero sempre
+  derivada do STATUS (nunca contagem fixa).
+- **Sessão cognitiva da semente** — boota do substrato DELA (MANIFESTO → DOUTRINA →
+  STATUS → SISTEMA → ADRs), trabalha UM tijolo da ADR-0003, prova em cópia, verde,
+  para. O agente que age assina a A(n) via `core.acao` (que agora sedimenta o
+  Historico sozinho — tijolo P8).
+- **Contrato de mãos** — instância vazia executa bloco preparado, exato, sem consertar,
+  sem commitar; qualquer divergência → PARA e devolve.
+
+**REGRAS DE CANAL (pagas caro; fontes: SISTEMA §6, PROB-0003/0004/0005):** git de
+sandbox é leitura com `--no-optional-locks`; o verde vinculante é o do ambiente
+autoritativo, SEMPRE antes do commit; visão de mount serve edição clipada/geração
+antiga — confie no HEAD e em arquivos novos, nunca em grep parcial; commit é da Lei
+Zero, um por evento.
+
+**FILA (confirme no STATUS antes):** tijolo P6 → P7 da ADR-0003; espelhos na agro
+(check_tabela_derivada, check_relatorios, MANIFESTO+teoria, core/acao.py) + rename +
+registro de linhagem; destino do `nexus_seed_agro.zip`; PROB-0001 (cap; bloqueante de
+patente); FASE 5.2 só na maturidade (gestar `seed-0002`).
+
 > **Nota de continuidade.** Estes prompts existem para que a construção **não dependa de
 > nenhuma instância específica**. A memória é a vault + o `PLANO_NEXUS_SEED`; o intérprete é
 > trocável. Quem bootar por aqui herda a disciplina, não o ruído.
