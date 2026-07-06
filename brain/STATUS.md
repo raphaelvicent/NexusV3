@@ -31,7 +31,11 @@ tags: [status, panorama]
   primeira ADR própria dela), `check_relatorios()` (checagem 15: autor obrigatório
   resolvendo a agente) no verificador das duas vaults, template em
   `_Templates/relatorio.md`; testes negativos provados no rig; pendência: levar o
-  padrão à instância agro.
+  padrão à instância agro. **MANIFESTO da linhagem declarado** (ADR-0002 da linha
+  viva, Lei Zero): o porquê da rede — o terreno onde inteligências vão morar
+  localmente — gravado em `brain/MANIFESTO.md` de toda instância (cópia também aqui na
+  mãe); `doc/TEORIA_SMRNC.md` copiado para a linha viva; boot da semente começa pelo
+  motivo; política de herança v2 (NC≥4 carrega o MANIFESTO; bundles regenerados).
 
 ## 🗓️ Dia anterior (2026-07-02)
 

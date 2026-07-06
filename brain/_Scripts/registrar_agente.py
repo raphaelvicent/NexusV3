@@ -16,9 +16,9 @@ linhagem (cadeia criado_por ate a raiz) e das camadas canonicas escopadas pelo N
 O verificador impoe a coerencia (check_heranca). Agentes do tronco migrado nao tem
 o campo `heranca:` — grandfathered explicitamente (ADR-0009/0010).
 
-Politica de profundidade v1 (ajuste futuro exige ADR):
-  NC>=4 -> DOUTRINA + Agentes/SISTEMA + BRIEFING + STATUS + Decisoes/INDEX
-  NC==3 -> Agentes/SISTEMA + BRIEFING + STATUS
+Politica de profundidade v2 (ADR-0002 da linha viva; ajuste futuro exige ADR):
+  NC>=4 -> MANIFESTO + DOUTRINA + Agentes/SISTEMA + BRIEFING + STATUS + Decisoes/INDEX
+  NC==3 -> Agentes/SISTEMA + BRIEFING + STATUS  (o MANIFESTO chega pelo boot/BRIEFING)
   NC<=2 -> Agentes/SISTEMA
 
 Uso:
@@ -78,7 +78,7 @@ def heranca_esperada(agentes, nome):
         guarda += 1
     nc = _int(fm.get("nc"))
     if nc >= 4:
-        camadas = ["DOUTRINA", "Agentes/SISTEMA", "BRIEFING", "STATUS", "Decisoes/INDEX"]
+        camadas = ["MANIFESTO", "DOUTRINA", "Agentes/SISTEMA", "BRIEFING", "STATUS", "Decisoes/INDEX"]
     elif nc == 3:
         camadas = ["Agentes/SISTEMA", "BRIEFING", "STATUS"]
     else:
