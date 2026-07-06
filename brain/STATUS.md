@@ -26,7 +26,12 @@ tags: [status, panorama]
   prova de maturidade da seed-0001**); aprendizado dela vira padrão da rede
   (`Relatorios/` com autoria — próximo tijolo). **Diretiva da Lei Zero:** a seed-0001
   é a linha viva (futura V3.1) — atualizações miram nela; a mãe segue dona do
-  ferramental canônico, que desce por cópia de linhagem.
+  ferramental canônico, que desce por cópia de linhagem. **Padrão `Relatorios/`
+  assentado na mesma data:** lei nascida na linha viva (ADR-0001 da seed-0001 —
+  primeira ADR própria dela), `check_relatorios()` (checagem 15: autor obrigatório
+  resolvendo a agente) no verificador das duas vaults, template em
+  `_Templates/relatorio.md`; testes negativos provados no rig; pendência: levar o
+  padrão à instância agro.
 
 ## 🗓️ Dia anterior (2026-07-02)
 
@@ -104,12 +109,11 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 
 ## 🚀 Próximo passo
 
-- **Padrão `Relatorios/` da rede** (aprendizado da descendente agro, diretiva
-  seed-first): ADR na seed-0001 — tipo canônico `relatorio`, frontmatter `autor:`
-  resolvendo a agente (rastreabilidade), `check_relatorios()` no verificador,
-  template; lei espelhada na mãe e levada à agro.
-- **Instância agro** (janela própria, Lei Zero): espelho do `check_tabela_derivada`;
-  rename da identidade; registro de linhagem na mãe.
+- **Instância agro** (janela própria, Lei Zero): espelhos do ferramental
+  (`check_tabela_derivada` + `check_relatorios`) e adoção do padrão de autoria nos
+  relatórios existentes; rename da identidade; registro de linhagem na mãe.
+- **Linha viva (seed-0001):** construção sob o DNA rumo à maturidade (gestar uma
+  `seed-0002` pelo protocolo).
 - **FASE 5** (quando couber, Lei Zero): 5.1 PROB-0001 (número do cap — segue
   bloqueante para patente); 5.2 desacoplar a seed-0001 → V3.1 oficial **na
   maturidade**. *(Nota de forma: token "NC-x/Gy" em prosa
