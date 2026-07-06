@@ -5,7 +5,7 @@ nc: 4
 geracao: 3
 criado_por: Auditor
 linhagem: construcao
-estado: latente
+estado: ativo
 trindade: true
 heranca: derivada
 papel: Guardião da Solução
@@ -31,17 +31,21 @@ bloqueios via Auditor. Raiz da **linhagem de Construção**.
 
 ## Estado
 
-- **estado:** latente — semeado na gênese sob o **portão de ativação** (existência ≠
-  operação): só transita a ativo por autorização do Auditor
-  (`python -m core.ciclo_vida Construtor ativo --autorizado-por Auditor`), informada
-  pela prontidão avaliada pela sub-rede de Auditoria; o Auditor pode desativá-lo, com
-  cascata na sub-rede de Construção.
+- **estado:** ativo — ativado em 2026-07-06 pelo **portão de ativação** (existência ≠
+  operação): autorização do Auditor (`core.ciclo_vida ... --autorizado-por Auditor`),
+  informada pelo parecer de prontidão APTO do Observador. O Auditor pode desativá-lo,
+  com cascata de latência na sub-rede de Construção (lei herdada — ADR-0011 da
+  rede-mãe). Bloco reconciliado com o frontmatter na primeira A(n).
 - **Trindade:** não arquiva, não decai, inviolável (só Lei Zero).
 
 ## Historico (pratica que sedimenta identidade)
 
 - 2026-07-02 — Semeado latente no ato de gênese, criado_por: Auditor (cadeia
   G1→G2→G3 invariante).
+- 2026-07-06 — Primeira A(n) da vida real: ativado pelo portão (autorização do
+  Auditor sobre parecer APTO do Observador); assume a guarda da construção sob o
+  DNA; propõe o PLANO DE CONSTRUÇÃO das oito propriedades à Lei Zero (vira ADR
+  própria após o aval — nada construído além do plano).
 
 ## 🔗 Cadeia de atualizacao
 > Ao mudar este bloco: 1. frontmatter `estado:` · 2. daily de hoje · 3. [[STATUS]].

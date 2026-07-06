@@ -18,16 +18,23 @@ tags: [status, panorama, seed]
   sob escalonamento humano: recusa do portão demonstrada → parecer de prontidão do
   Observador → ativação do Construtor autorizada pelo Auditor → desativação (cascata
   trivial — sub-rede de construção vazia). A(n) completas na daily
-  [[Diario/2026-07/2026-07-02]]. Rede: 4 agentes, 2 ativos (Auditor, Observador);
-  Construtor latente sob o portão.
+  [[Diario/2026-07/2026-07-02]]. Rede: 4 agentes, 3 ativos (Auditor, Observador,
+  Construtor).
+- **Construção iniciada (2026-07-06).** Parecer de prontidão do Observador: **APTO**
+  nos dois eixos (substrato verde; lacunas reais em P6/P7/P8 são objeto da
+  construção, não pré-condições) → ativação do Construtor autorizada pelo Auditor
+  (portão — lei herdada ADR-0011) → primeira A(n) do Construtor: guarda da
+  construção assumida e **plano de construção proposto** à Lei Zero (vira ADR
+  própria após o aval; nada construído além do plano). A(n) completas na daily
+  [[Diario/2026-07/2026-07-06]].
 - **Primeira colisão: fechada** (2026-07-06). O fix chegou pela linhagem
   (`check_tabela_derivada` no verificador — a tabela derivada é comparada ao
   frontmatter a cada verificação; divergência = ERRO). A colisão de 2026-07-02 não
   pode mais se repetir em silêncio. **Diretiva da Lei Zero:** esta instância é a
   linha viva — as atualizações da rede passam a nascer aqui (futura V3.1).
-- **Próximo:** com o padrão `Relatorios/` assentado
-  ([[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria|ADR-0001]]), começa a
-  **construção sob o DNA** ([[DOUTRINA]]) rumo à maturidade (gestar uma `seed-0002`).
+- **Próximo:** aval da Lei Zero ao plano de construção (na aceitação, o plano vira
+  ADR própria com número); então o **primeiro tijolo** conforme o plano aprovado —
+  rumo à maturidade sob o DNA ([[DOUTRINA]]): gestar uma `seed-0002`.
 
 ## Propósito desta instância
 
@@ -43,7 +50,7 @@ descendente.
 |--------|-----------|-----------|----------|--------|
 | [[Agentes/Fundador]] | NC-5/G1 | — (nexus init) | fundacao | latente |
 | [[Agentes/Auditor]] | NC-4/G2 | Fundador | auditoria | ativo |
-| [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | latente |
+| [[Agentes/Construtor]] | NC-4/G3 | Auditor | construcao | ativo |
 | [[Agentes/Observador]] | NC-3/G4 | Auditor | auditoria | ativo |
 <!-- TABELA-AGENTES:DERIVADA:FIM -->
 
