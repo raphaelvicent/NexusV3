@@ -30,6 +30,10 @@ externas (OPUS/FABLE) e dos pareceres do AUDITOR:
      bundle em _Derivado/ coerente com a politica (fonte unica: registrar_agente
      .heranca_esperada); bundle orfao ou divergente = ERRO. Tronco sem o campo =
      grandfathered.
+ 14. Tabela derivada do STATUS (PROB-0006 — primeira colisao da PROVA 4.3): o bloco
+     entre marcadores TABELA-AGENTES:DERIVADA deve ser IGUAL ao que o motor gera do
+     frontmatter agora (regenera em memoria via core irmao da vault e compara);
+     divergencia = ERRO com instrucao de regenerar. Projecao sem check e convencao.
 
 Exit 1 se houver ERRO; 0 caso contrario. Roda no fechar-dia.
 Uso: python _Scripts/verificar_integridade.py [vault] [--hoje AAAA-MM-DD]
@@ -523,6 +527,37 @@ def check_heranca(vault):
         oks.append("Heranca derivada coerente (%d no regime; tronco grandfathered)" % len(regime))
 
 
+def check_tabela_derivada(vault):
+    """PROB-0006 (primeira colisao da PROVA 4.3): a projecao derivada nao pode mentir.
+    Regenera a tabela de agentes EM MEMORIA (core.estado.tabela_status do core irmao
+    da vault) e compara com o bloco entre marcadores do STATUS. Divergencia = ERRO.
+    STATUS sem marcadores = aviso (projecao nao verificavel)."""
+    p = os.path.join(vault, "STATUS.md")
+    if not os.path.isfile(p):
+        return  # check_status ja reporta
+    raiz = os.path.dirname(os.path.abspath(vault))
+    if raiz not in sys.path:
+        sys.path.insert(0, raiz)
+    try:
+        from core.estado import tabela_status, MARCA_TABELA_INICIO, MARCA_TABELA_FIM
+    except Exception as e:
+        erros.append("check_tabela_derivada: nao importou core.estado do irmao da vault (%s)" % e)
+        return
+    txt = ler(p)
+    i, f = txt.find(MARCA_TABELA_INICIO), txt.find(MARCA_TABELA_FIM)
+    if i == -1 or f == -1 or f < i:
+        avisos.append("STATUS sem marcadores TABELA-AGENTES:DERIVADA — projecao nao verificavel")
+        return
+    bloco = txt[i + len(MARCA_TABELA_INICIO):f].strip()
+    gerada = tabela_status(vault).strip()
+    if bloco != gerada:
+        erros.append("Tabela derivada do STATUS DIVERGE do frontmatter (PROB-0006):\n      "
+                     "a projecao esta mentindo — regenerar: python -m core.estado --status-table "
+                     "(da raiz da instancia)")
+    else:
+        oks.append("Tabela derivada do STATUS coerente com o frontmatter (PROB-0006)")
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     hoje = date.today()
@@ -544,6 +579,7 @@ def main():
     check_heranca(vault)
     check_status(vault)
     check_status_prosa(vault)
+    check_tabela_derivada(vault)
     check_daily(vault, hoje)
     check_git(vault)
     check_core(vault)

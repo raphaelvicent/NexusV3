@@ -1,6 +1,6 @@
 ---
 tipo: status
-atualizado_em: 2026-07-02
+atualizado_em: 2026-07-06
 atualizado_por: auditor-agent
 tags: [status, panorama]
 ---
@@ -13,7 +13,23 @@ tags: [status, panorama]
 
 ## 🗓️ Último dia registrado
 
-- **Data:** 2026-07-02
+- **Data:** 2026-07-06
+- **Daily:** [[Diario/2026-07/2026-07-06]]
+- **Resumo:** **PROB-0006 RESOLVIDO** — `check_tabela_derivada()` no verificador
+  canônico (a projeção derivada é regenerada em memória e comparada ao frontmatter a
+  cada verificação; divergência = ERRO acionável), 6 provas no rig incluindo a
+  reprodução exata da colisão da PROVA 4.3 → VERMELHO; espelho descido à `seed-0001`
+  por cópia de linhagem. **Avaliada a primeira descendente aplicada** (instância agro
+  / Pulverizador Automático, cópia refundada da seed-0001): substrato íntegro e portão
+  usado com parecer formal — desvios devolvidos à Lei Zero (identidade duplicada,
+  linhagem sem registro, disseminação antecipada ao gate do RUNBOOK — **não conta como
+  prova de maturidade da seed-0001**); aprendizado dela vira padrão da rede
+  (`Relatorios/` com autoria — próximo tijolo). **Diretiva da Lei Zero:** a seed-0001
+  é a linha viva (futura V3.1) — atualizações miram nela; a mãe segue dona do
+  ferramental canônico, que desce por cópia de linhagem.
+
+## 🗓️ Dia anterior (2026-07-02)
+
 - **Daily:** [[Diario/2026-07/2026-07-02]]
 - **Resumo:** **FASE 1 do PLANO_NEXUS_SEED concluída** (commit pendente à Lei Zero) —
   motor de derivação: tabela de agentes do STATUS **derivada do frontmatter**
@@ -52,19 +68,6 @@ tags: [status, panorama]
   próximo tijolo). [[Problemas/PROB-0005-obsidian-resolve-basename-cruzando-vaults]]
   (vista do grafo) aberto e resolvido no dia.
 
-## 🗓️ Dia anterior (2026-07-01)
-
-- **Daily:** [[Diario/2026-07/2026-07-01]]
-- **Resumo:** **FASE 0 concluída e commitada** (6 eventos no log, com a impureza do
-  1ed8645 documentada): canal endurecido (`.gitattributes`, `--no-optional-locks`,
-  gitignore de ruído) e verificador com 12 checagens (encoding, core, prosa do STATUS,
-  Trindade, bloco de agente), **6/6 testes negativos** provados.
-  [[Problemas/PROB-0004-index-lock-orfao-git-sandbox]] resolvido por construção;
-  [[Problemas/PROB-0003-mount-trunca-arquivo]] manifestação nova + regra 5; SISTEMA §6
-  endurecido; BOOT_EXECUTOR_SEED e RUNBOOK_SEED sem contagem hardcoded. Dia 2026-06-19
-  no daily [[Diario/2026-06/2026-06-19]] (dois dias por snapshot; o resto é histórico
-  derivável).
-
 ## 🧩 Agentes (blocos de contexto) — genealogia em [[Decisoes/ADR-0003-padrao-registro-agentes]]
 
 <!-- TABELA-AGENTES:DERIVADA:INICIO -->
@@ -98,20 +101,18 @@ regenerar: `python -m core.estado --adr-index`). Fundamento da semente:
 | [[Problemas/PROB-0001-numero-do-cap]] | Número do cap incoerente entre docs V3 | crítica |
 | [[Problemas/PROB-0002-registries-divergentes]] | Dois registries divergentes na V2 | alta |
 | [[Problemas/PROB-0003-mount-trunca-arquivo]] | Read-modify-write sobre mount trunca arquivo (perda de dados) | alta |
-| [[Problemas/PROB-0006-projecao-derivada-diverge-sem-deteccao]] | Projeção derivada diverge do frontmatter sem detecção | alta |
 
 ## 🚀 Próximo passo
 
-- **Tijolo escolhido pela primeira colisão** (PROVA 4.3 →
-  [[Problemas/PROB-0006-projecao-derivada-diverge-sem-deteccao]]): `check_tabela_derivada()`
-  no verificador (regenera a projeção em memória e compara com o bloco entre
-  marcadores; divergência = ERRO), com teste negativo; espelhar na semente. **Não é
-  H2** — a colisão pediu um check, não serialização.
+- **Padrão `Relatorios/` da rede** (aprendizado da descendente agro, diretiva
+  seed-first): ADR na seed-0001 — tipo canônico `relatorio`, frontmatter `autor:`
+  resolvendo a agente (rastreabilidade), `check_relatorios()` no verificador,
+  template; lei espelhada na mãe e levada à agro.
+- **Instância agro** (janela própria, Lei Zero): espelho do `check_tabela_derivada`;
+  rename da identidade; registro de linhagem na mãe.
 - **FASE 5** (quando couber, Lei Zero): 5.1 PROB-0001 (número do cap — segue
-  bloqueante para patente); 5.2 desacoplar a semente → V3.1 oficial **só na
-  maturidade** (apta a gestar seed-0002).
-- **Semente**: com o fix espelhado, começa a construção sob o DNA dela (Auditoria de
-  pé; Construtor latente sob o portão). *(Nota de forma: token "NC-x/Gy" em prosa
+  bloqueante para patente); 5.2 desacoplar a seed-0001 → V3.1 oficial **na
+  maturidade**. *(Nota de forma: token "NC-x/Gy" em prosa
   deste STATUS só para agentes deste tronco — evita falso positivo do
   `check_status_prosa`.)*
 - [[Problemas/PROB-0001-numero-do-cap]] segue bloqueante: cap fora de qualquer patente até resolver.

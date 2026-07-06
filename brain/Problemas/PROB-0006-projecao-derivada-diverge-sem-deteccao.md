@@ -2,10 +2,10 @@
 tipo: problema
 id: PROB-0006
 titulo: "Projecao derivada pode divergir do frontmatter sem deteccao (tabela de agentes do STATUS)"
-status: aberto
+status: resolvido
 severidade: alta
 descoberto_em: 2026-07-02
-resolvido_em: null
+resolvido_em: 2026-07-06
 tags: [problema, projecao, verificador, seed, status]
 ---
 
@@ -40,12 +40,15 @@ anticorpo que torna a divergência **visível** (exit 1).
 - O verde das duas rodadas da prova: "verificador verde" não cobria esta classe.
   Demonstrado ≠ provado, mais uma vez.
 
-## Solução (próximo tijolo — escolhido pela colisão, a construir na próxima sessão)
+## Solução (implementada em 2026-07-06)
 
-`check_tabela_derivada()` no verificador: regenerar `tabela_status()` em memória
-(importando o core irmão da vault verificada) e comparar com o bloco entre marcadores
-do STATUS; divergência = **ERRO** com instrução de regenerar (`--status-table`).
-Teste negativo: transicionar sem regenerar → VERMELHO. Espelhar na semente.
+`check_tabela_derivada()` no verificador canônico: regenera `tabela_status()` **em
+memória** (importando o `core` irmão da vault verificada — funciona em qualquer
+instância com o layout canônico) e compara com o bloco entre marcadores do STATUS;
+divergência = **ERRO** com instrução de regenerar (`--status-table`); STATUS sem
+marcadores = aviso. **Teste negativo provado no rig:** transicionar um agente sem
+regenerar → VERMELHO (exit 1); regenerar → cura. Espelhado na `seed-0001` por cópia
+de linhagem (Lei Zero); pendente de levar à instância agro na próxima janela dela.
 
 ## Regra de prevenção
 
