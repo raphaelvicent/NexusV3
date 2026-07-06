@@ -34,6 +34,10 @@ externas (OPUS/FABLE) e dos pareceres do AUDITOR:
      entre marcadores TABELA-AGENTES:DERIVADA deve ser IGUAL ao que o motor gera do
      frontmatter agora (regenera em memoria via core irmao da vault e compara);
      divergencia = ERRO com instrucao de regenerar. Projecao sem check e convencao.
+ 15. Relatorios com autoria rastreavel (padrao da rede — ADR-0001 da linha viva,
+     aprendizado da descendente agro): todo .md em Relatorios/ e 'tipo: relatorio'
+     com 'autor:' resolvendo a um agente existente e 'data' AAAA-MM-DD. Pasta
+     ausente/vazia = ok (nasce com o primeiro relatorio).
 
 Exit 1 se houver ERRO; 0 caso contrario. Roda no fechar-dia.
 Uso: python _Scripts/verificar_integridade.py [vault] [--hoje AAAA-MM-DD]
@@ -558,6 +562,39 @@ def check_tabela_derivada(vault):
         oks.append("Tabela derivada do STATUS coerente com o frontmatter (PROB-0006)")
 
 
+def check_relatorios(vault):
+    """Padrao da rede (ADR-0001 da linha viva; aprendizado da descendente agro):
+    relatorio e saida derivada DENTRO do substrato, com autoria rastreavel por
+    construcao — todo .md em Relatorios/ tem tipo: relatorio, autor: resolvendo a
+    um agente existente e data valida. Pasta ausente = ok."""
+    ddir = os.path.join(vault, "Relatorios")
+    if not os.path.isdir(ddir):
+        return
+    agentes = _agentes_frontmatter(vault)
+    problemas, n = [], 0
+    for r, _, fs in os.walk(ddir):
+        for f in fs:
+            if not f.endswith(".md"):
+                continue
+            n += 1
+            rel = os.path.relpath(os.path.join(r, f), vault)
+            fm = frontmatter(ler(os.path.join(r, f)))
+            if fm.get("tipo") != "relatorio":
+                problemas.append("%s: tipo=%r (esperado 'relatorio')" % (rel, fm.get("tipo")))
+                continue
+            autor = (fm.get("autor") or "").strip().strip('"')
+            if not autor or autor.startswith("<"):
+                problemas.append("%s: 'autor:' vazio/placeholder — autoria rastreavel e obrigatoria" % rel)
+            elif autor not in agentes:
+                problemas.append("%s: autor %r nao resolve a um agente da rede" % (rel, autor))
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", (fm.get("data") or "").strip()):
+                problemas.append("%s: 'data' ausente/invalida (AAAA-MM-DD)" % rel)
+    if problemas:
+        erros.append("Relatorios — autoria rastreavel (%d):\n      " % len(problemas) + "\n      ".join(problemas))
+    elif n:
+        oks.append("Relatorios com autoria rastreavel (%d; autor resolve a agente)" % n)
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     hoje = date.today()
@@ -580,6 +617,7 @@ def main():
     check_status(vault)
     check_status_prosa(vault)
     check_tabela_derivada(vault)
+    check_relatorios(vault)
     check_daily(vault, hoje)
     check_git(vault)
     check_core(vault)

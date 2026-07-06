@@ -11,5 +11,6 @@ tags: [indice, decisoes, derivado]
 
 | ID | Decisão | Status | Data |
 |----|---------|--------|------|
+| [[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria\|ADR-0001]] | Relatorios/ como pasta operacional padrao — saidas derivadas com autoria rastreavel | aceita | 2026-07-06 |
 
-_0 decisões registradas._
+_1 decisões registradas._

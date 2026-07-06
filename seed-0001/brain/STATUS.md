@@ -25,9 +25,9 @@ tags: [status, panorama, seed]
   frontmatter a cada verificação; divergência = ERRO). A colisão de 2026-07-02 não
   pode mais se repetir em silêncio. **Diretiva da Lei Zero:** esta instância é a
   linha viva — as atualizações da rede passam a nascer aqui (futura V3.1).
-- **Próximo:** ADR do padrão `Relatorios/` (tipo `relatorio` com `autor:` rastreável,
-  check e template — aprendizado devolvido pela descendente agro); depois, a
-  construção sob o DNA ([[DOUTRINA]]) rumo à maturidade (gestar uma `seed-0002`).
+- **Próximo:** com o padrão `Relatorios/` assentado
+  ([[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria|ADR-0001]]), começa a
+  **construção sob o DNA** ([[DOUTRINA]]) rumo à maturidade (gestar uma `seed-0002`).
 
 ## Propósito desta instância
 
@@ -53,8 +53,10 @@ descendente.
 ## 📐 Decisões
 
 Lista única e **derivada**: [[Decisoes/INDEX]] (regenerar: `python -m core.estado
---adr-index`). Nenhuma ADR própria ainda; as leis desta gênese são herdadas da
-rede-mãe (ADR-0009/0010/0011 — fato de linhagem, registrado em [[DOUTRINA]]).
+--adr-index`). Primeira lei própria — e primeira da rede nascida na linha viva:
+[[Decisoes/ADR-0001-relatorios-pasta-operacional-com-autoria|ADR-0001]] (`Relatorios/`
+com autoria rastreável). As leis da gênese seguem herdadas da rede-mãe
+(ADR-0009/0010/0011 — fato de linhagem, registrado em [[DOUTRINA]]).
 
 ## 🐞 Problemas abertos
 
